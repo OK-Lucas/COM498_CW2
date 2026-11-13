@@ -23,7 +23,7 @@ public class RuleConfig {
     // Deck
     public static final int DECK_SIZE = 52;
 
-        
+
 
 
 
