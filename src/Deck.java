@@ -2,30 +2,30 @@ import java.util.Random;
 
 public class Deck {
 
+    // IVC
     private Card[] cards;
-    private LinkedStack<Card> drawPile;
-    private Suit[] suits;
-    private Rank[] ranks;
+    private LinkedStack<Card> cardStack;
+    private String[] suits = {"♠", "♥", "♦", "♣"};
+    private String[] ranks = {"A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};
     private Random random;
-    private int deckSize = 52;
+    private int deckSize = RuleConfig.getDeckSize();
 
+    // create a deck of cards and shuffle it
     public Deck() {
         cards = new Card[deckSize];
-        drawPile = new LinkedStack<>();
-        suits = Suit.values();
-        ranks = Rank.values();
+        cardStack = new LinkedStack<>();
         random = new Random();
         int index = 0;
-        for (Suit suit : suits) {
-            for (Rank rank : ranks) {
-                cards[index] = new Card(rank, suit);
+        for (String strSuit : suits) {
+            for (String strRank : ranks) {
+                cards[index] = new Card(strRank, strSuit);
                 index++;
             }
         }
         shuffle();
     } // end Deck
 
-
+    // shuffle the deck of cards
     public boolean shuffle() {
         for (int i = cards.length - 1; i > 0; i--) {
             int j = random.nextInt(i + 1);
@@ -33,22 +33,24 @@ public class Deck {
             cards[i] = cards[j];
             cards[j] = temp;
         }
-        drawPile.clear();
+        cardStack.clear();
         for (int i = 0; i < cards.length; i++) {
-            drawPile.push(cards[i]);
+            cardStack.push(cards[i]);
         }
-        return drawPile.size() == deckSize;
+        return cardStack.size() == deckSize;
     }
 
+    // deal a card from the top of the deck
     public Card dealCard() {
-        if (drawPile.isEmpty()) {
+        if (cardStack.isEmpty()) {
             return null;                // deck is empty
         }
-        return drawPile.pop();
+        return cardStack.pop();
     }
 
+    // get the number of cards left in the deck
     public int getCardsLeft() {
-        return drawPile.size();
+        return cardStack.size();
     }
 
 } // end class

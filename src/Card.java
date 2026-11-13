@@ -1,34 +1,42 @@
 public class Card {
 
-    private Rank rank;
-    private Suit suit;
+    // IVC
+    private String rank;
+    private String suit;
 
-    public Card(Rank cRank, Suit cSuit) {
+    // constructor
+    public Card(String cRank, String cSuit) {
         rank = cRank;
         suit = cSuit;
     } // end Card
 
     // getter methods
-    public Rank getRank() {
+    public String getRank() {
         return rank;
     }
 
-    public Suit getSuit() {
+    public String getSuit() {
         return suit;
     }
 
     public int getValue() {
-        return rank.getValue();
+        if (rank.equals("A")) {
+            return 11;
+        } else if (rank.equals("J") || rank.equals("Q") || rank.equals("K")) {
+            return 10;
+        } else {
+            return Integer.parseInt(rank);
+        }
     }
 
     public boolean getIsAce() {
-        return rank == Rank.ACE;
+        return rank.equals("A");
     }
     // end getter methods
 
     @Override
     public String toString() {
-        return rank.getLabel() + suit.getSymbol(); // The card value e.g. Q♥
+        return rank + suit; // The card value e.g. Q♥
     }
 
 } // end class

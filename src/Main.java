@@ -4,7 +4,7 @@
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println(new Card(Rank.ACE, Suit.SPADES) + " = " + new Card(Rank.ACE, Suit.SPADES).getValue());
+
         // testing code so far REMOVE LATER
     } // end main
 
