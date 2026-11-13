@@ -8,7 +8,6 @@ public class Card {
         suit = cSuit;
     } // end Card
 
-
     // getter methods
     public Rank getRank() {
         return rank;
@@ -29,8 +28,7 @@ public class Card {
 
     @Override
     public String toString() {
-        return rank.getLabel() + suit.getSymbol(); //The card value e.g. Q♥
+        return rank.getLabel() + suit.getSymbol(); // The card value e.g. Q♥
     }
-
 
 } // end class
