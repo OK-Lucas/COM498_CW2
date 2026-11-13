@@ -8,8 +8,8 @@ public enum Suit {
 
     private final String symbol;
 
-    Suit(String sSymbol) {
-        symbol = sSymbol;
+    Suit(String cSymbol) {
+        symbol = cSymbol;
     }
 
     // getter methods
