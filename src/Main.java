@@ -1,13 +1,11 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+// COM498 CW2 - Payload Pursuit
+// Variant C (student number ends in 6) - all values in RuleConfig
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
-    } // this is a test comment
-}
+public class Main {
+
+    public static void main(String[] args) {
+        System.out.println(new Card(Rank.ACE, Suit.SPADES) + " = " + new Card(Rank.ACE, Suit.SPADES).getValue());
+        // testing code so far REMOVE LATER
+    } // end main
+
+} // end class

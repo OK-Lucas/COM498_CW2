@@ -18,11 +18,12 @@ public enum Rank {
     private final int value;
     private final String label;
 
-    Rank(int value, String label) {
-        this.value = value;
-        this.label = label;
+    Rank(int rValue, String rLabel) {
+        value = rValue;
+        label = rLabel;
     }
 
+    // getter methods
     public int getValue() {
         return value;
     }
@@ -30,5 +31,6 @@ public enum Rank {
     public String getLabel() {
         return label;
     }
+    // end getter methods
 
 } // end enum
