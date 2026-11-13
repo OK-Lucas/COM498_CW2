@@ -3,8 +3,9 @@ public class Card {
     private Rank rank;
     private Suit suit;
 
-    public Card(Rank rank, Suit suit) {
-
+    public Card(Rank cRank, Suit cSuit) {
+        rank = cRank;
+        suit = cSuit;
     } // end Card
 
 
@@ -30,6 +31,6 @@ public class Card {
     public String toString() {
         return rank.getLabel() + suit.getSymbol(); //The card value e.g. Q♥
     }
-    
+
 
 } // end class
