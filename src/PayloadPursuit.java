@@ -133,11 +133,10 @@ public class PayloadPursuit {
     }
 
     private void displayRules() {
-        ;
         System.out.println("The rules are as follows:");
         System.out.println("To win get as close to the target as possible.");
         System.out.println("Cards are ranked by values e.g. Q♥ = 10 -- 5♣ = 5 -- A♠ = 11");
-        System.out.println("If you overshoot the target, your score is doubled.");
+        System.out.println("If you overshoot the target, your additional points are multiplied by 2.");
         System.out.println("If you hit the target exactly, you get a bonus of -4 points.");
         System.out.println("For example if the target is 50.... \n value of 60 = 20 points \n value of 40 = 10 points \n value of 50 = -4 points");
         System.out.println("--Lowest score wins!--");
