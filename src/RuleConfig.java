@@ -2,14 +2,32 @@ public class RuleConfig {
 
     private static final int deckSize = 52;
     private static final int maxHand = 52;
+    private static final String variant = "C";
+    private static final int rounds = 5;
+    private static final int initialTarget = 36;
+    private static final int overshootMultiplier = 2;
+    private static final int perfectHitBonus = -4;
+
 
     //getter methods
     public static int getDeckSize() {
         return deckSize;
     }
 
-public static int getMaxHand() {
+    public static int getMaxHand() {
         return maxHand;
+    }
+
+    public static int getInitialTarget() {
+        return initialTarget;
+    }
+
+    public static int getOvershootMultiplier() {
+        return overshootMultiplier;
+    }
+
+    public static int getPerfectHitBonus() {
+        return perfectHitBonus;
     }
 
     // end getter methods
