@@ -4,7 +4,8 @@
 public class Main {
 
     public static void main(String[] args) {
-        new PayloadPursuit().playSingleRound();
+        PayloadPursuit game = new PayloadPursuit();
+        game.playTwoPlayer();
         // testing code so far REMOVE LATER
     } // end main
 

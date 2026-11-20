@@ -1,44 +1,39 @@
 import java.util.Scanner;
+import java.util.Random;
 public class PayloadPursuit {
 
     // IVC
     private Deck deck;
     private Scanner input;
+    private Random random;
 
     // constructor
     public PayloadPursuit() {
         deck = new Deck();
         input = new Scanner(System.in);
+        random = new Random();
     }
 
     public boolean playSingleRound() {
-
         deck.shuffle();                                 // fresh full deck for the round
         int target = RuleConfig.getInitialTarget();
 
+        System.out.println("Welcome to Payload Pursuit!");
+
         // user name
-        System.out.println("Enter your Username:");
-        String userName = input.nextLine().trim();
-        while (!Player.userNameVerify(userName)) {
-            System.out.println("Invalid username. Please enter a different username.");
-            userName = input.nextLine().trim();
-        }
+        String userName = getUserName("");
 
         // greet user
-        System.out.println("Welcome " + userName + "! Let's play Payload Pursuit!");
+        System.out.println("Welcome " + userName + "!");
         Player player = new Player(userName);
 
-        // display target and get guess
-        System.out.println("Target: " + target);
-        int guess = getGuess(player.getName());
-        for (int i = 0; i < guess; i++) {
-            player.addCard(deck.dealCard());
-        }
+        // display target
+        System.out.println("Your target is: " + target);
 
-        // display results and score
-        int score = calcScore(player.getHandTotal(), target);
-        System.out.println(player);
-        System.out.println("Score: " + score);
+
+        // play round
+        playTurn(player, target);
+
         return true;
     }
 
@@ -79,14 +74,84 @@ public class PayloadPursuit {
         }
     }
 
-    // Level 2 - two players, one round
-    public boolean playTwoPlayerRound() {
-        return false;
+    // one player's turn: guess, draw, show hand + score
+    private int playTurn(Player player, int target) {
+        player.clearHand();   // empty hand
+
+        // get guess and draw cards
+        int guess = getGuess(player.getName());
+        for (int i = 0; i < guess; i++) {
+            player.addCard(deck.dealCard());
+        }
+
+        // calculate score and display results
+        int score = calcScore(player.getHandTotal(), target);
+        System.out.println(player);
+        System.out.println(player.getName() + " scores " + score);
+        return score;
     }
 
-    // one player's turn: guess, draw, show hand + score
-    private int playTurn(Player pPlayer, int pTarget) {
-        return 0;               
+    // Level 2 - two players, one round
+    public boolean playTwoPlayer() {
+        deck.shuffle(); //new deck
+        displayRules();
+        int target = RuleConfig.getInitialTarget();
+
+        System.out.println("Welcome to Payload Pursuit!");
+
+        // two different usernames
+        Player player1 = new Player(getUserName(""));
+        Player player2 = new Player(getUserName(player1.getName()));
+
+        // random first player
+        Player first = player1;
+        Player second = player2;
+        if (random.nextBoolean()) {
+            first = player2;
+            second = player1;
+        }
+
+        // both players take a turn
+        System.out.println("Your target is: " + target);
+        System.out.println(first.getName() + " goes first");
+        int firstScore = playTurn(first, target);
+        int secondScore = playTurn(second, target);
+
+        displayRoundWinner(first, firstScore, second, secondScore);
+        return true;
+    }
+
+
+    private String getUserName(String pTakenName) {
+        System.out.println("Enter your Username:");
+        String userName = input.nextLine().trim();
+        while (!Player.userNameVerify(userName) || userName.equalsIgnoreCase(pTakenName)) {
+            System.out.println("Invalid username. Please enter a different username.");
+            userName = input.nextLine().trim();
+        }
+        return userName;
+    }
+
+    private void displayRules() {
+        ;
+        System.out.println("The rules are as follows:");
+        System.out.println("To win get as close to the target as possible.");
+        System.out.println("Cards are ranked by values e.g. Q♥ = 10 -- 5♣ = 5 -- A♠ = 11");
+        System.out.println("If you overshoot the target, your score is doubled.");
+        System.out.println("If you hit the target exactly, you get a bonus of -4 points.");
+        System.out.println("For example if the target is 50.... \n value of 60 = 20 points \n value of 40 = 10 points \n value of 50 = -4 points");
+        System.out.println("--Lowest score wins!--");
+    }
+
+    // lowest score wins the round
+    private void displayRoundWinner(Player pFirst, int pFirstScore, Player pSecond, int pSecondScore) {
+        if (pFirstScore < pSecondScore) {
+            System.out.println(pFirst.getName() + " wins the round!");
+        } else if (pSecondScore < pFirstScore) {
+            System.out.println(pSecond.getName() + " wins the round!");
+        } else {
+            System.out.println("It's a draw!");
+        }
     }
 
 } // end class
