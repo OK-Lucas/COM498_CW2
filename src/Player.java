@@ -12,6 +12,14 @@ public class Player {
         numCards = 0;
     } // end Player
 
+    // false if the name is blank or too long
+    public static boolean userNameVerify(String pName) {
+        if (pName.isEmpty() || pName.length() > RuleConfig.getMaxUserName()) {
+            return false;
+        }
+        return true;
+    }
+
     // add a card to the player's hand
     public boolean addCard(Card pCard) {
         // deck is empty or hand is full

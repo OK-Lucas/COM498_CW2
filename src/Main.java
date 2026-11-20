@@ -4,15 +4,7 @@
 public class Main {
 
     public static void main(String[] args) {
-        Deck testDeck = new Deck();
-        Player testPlayer = new Player("Lucas");
-        for (int i = 0; i < 5; i++) {
-            testPlayer.addCard(testDeck.dealCard());
-        }
-        System.out.println(testPlayer);
-        System.out.println("Cards in hand: " + testPlayer.getNumCards() + ", cards left in deck: " + testDeck.getCardsLeft());
-        System.out.println("Add null card: " + testPlayer.addCard(null));
-        System.out.println("Clear hand: " + testPlayer.clearHand() + ", " + testPlayer);
+        new PayloadPursuit().playSingleRound();
         // testing code so far REMOVE LATER
     } // end main
 

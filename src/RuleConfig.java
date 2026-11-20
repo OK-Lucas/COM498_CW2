@@ -1,5 +1,5 @@
 public class RuleConfig {
-
+    // Rules (IVC)
     private static final int deckSize = 52;
     private static final int maxHand = 52;
     private static final String variant = "C";
@@ -7,6 +7,7 @@ public class RuleConfig {
     private static final int initialTarget = 36;
     private static final int overshootMultiplier = 2;
     private static final int perfectHitBonus = -4;
+    private static final int maxUserName = 12;
 
 
     //getter methods
@@ -28,6 +29,10 @@ public class RuleConfig {
 
     public static int getPerfectHitBonus() {
         return perfectHitBonus;
+    }
+
+    public static int getMaxUserName() {
+        return maxUserName;
     }
 
     // end getter methods
