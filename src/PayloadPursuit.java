@@ -148,7 +148,7 @@ public class PayloadPursuit {
             deck.shuffle();  // fresh deck every round
 
             // round info
-            System.out.println("\n--- Round " + round + "\nTarget: " + target);
+            System.out.println("\n--- Round " + round + "-- \nTarget: " + target);
             System.out.println(first.getName() + " plays first!");
 
             // both players play their turn
@@ -160,7 +160,29 @@ public class PayloadPursuit {
             // round winner and total scores
             displayRoundWinner(first, firstCurScore, second, secondCurScore);
             System.out.println("Totals: " + first.getName() + " " + firstTotalScore + ", " + second.getName() + " " + secondTotalScore);
+        } // end loop
+
+        // match winner calculation
+        System.out.println("\n--- Match Over ---");
+        Player winner;
+        if (firstTotalScore < secondTotalScore) {
+            winner = first;
+
         }
+        else if (secondTotalScore < firstTotalScore) {
+            winner = second;
+
+        }
+        else {
+            System.out.println("The match is a draw!");
+            System.out.println("-- Final Scores --\n " + first.getName() + ": " + firstTotalScore + "\n " + second.getName() + ": " + secondTotalScore);
+            return true;
+        }
+
+        //display match winner
+        System.out.println("The match winner is: " + winner.getName() + "!");
+        System.out.println("-- Final Scores --\n " + first.getName() + ": " + firstTotalScore + "\n " + second.getName() + ": " + secondTotalScore);
+
         return true;
 
 
