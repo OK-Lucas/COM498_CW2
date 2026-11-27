@@ -5,7 +5,7 @@ public class Main {
 
     public static void main(String[] args) {
         PayloadPursuit game = new PayloadPursuit();
-        game.playTwoPlayer();
+        game.playMatch();
         // testing code so far REMOVE LATER
     } // end main
 

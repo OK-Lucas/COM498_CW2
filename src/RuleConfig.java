@@ -19,6 +19,10 @@ public class RuleConfig {
         return maxHand;
     }
 
+    public static int getRounds() {
+        return rounds;
+    }
+
     public static int getInitialTarget() {
         return initialTarget;
     }

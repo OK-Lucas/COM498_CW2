@@ -14,28 +14,7 @@ public class PayloadPursuit {
         random = new Random();
     }
 
-    public boolean playSingleRound() {
-        deck.shuffle();                                 // fresh full deck for the round
-        int target = RuleConfig.getInitialTarget();
 
-        System.out.println("Welcome to Payload Pursuit!");
-
-        // user name
-        String userName = getUserName("");
-
-        // greet user
-        System.out.println("Welcome " + userName + "!");
-        Player player = new Player(userName);
-
-        // display target
-        System.out.println("Your target is: " + target);
-
-
-        // play round
-        playTurn(player, target);
-
-        return true;
-    }
 
     private int getGuess(String pName) {
         int guess = 0;
@@ -91,6 +70,30 @@ public class PayloadPursuit {
         return score;
     }
 
+    // Level 1 - one player, one round
+    public boolean playSingleRound() {
+        deck.shuffle();                                 // fresh full deck for the round
+        int target = RuleConfig.getInitialTarget();
+
+        System.out.println("Welcome to Payload Pursuit!");
+
+        // user name
+        String userName = getUserName("");
+
+        // greet user
+        System.out.println("Welcome " + userName + "!");
+        Player player = new Player(userName);
+
+        // display target
+        System.out.println("Your target is: " + target);
+
+
+        // play round
+        playTurn(player, target);
+
+        return true;
+    }
+
     // Level 2 - two players, one round
     public boolean playTwoPlayer() {
         deck.shuffle(); //new deck
@@ -120,6 +123,50 @@ public class PayloadPursuit {
         displayRoundWinner(first, firstScore, second, secondScore);
         return true;
     }
+
+    // Level 3 - two players, multiple rounds
+    public boolean playMatch() {
+        // load players
+        Player player1 = new Player(getUserName(""));
+        Player player2 = new Player(getUserName(player1.getName()));
+
+        // random first player
+        Player first = player1;
+        Player second = player2;
+        if (random.nextBoolean()) {
+            first = player2;
+            second = player1;
+        }
+
+        // target and scores
+        int target = RuleConfig.getInitialTarget();
+        int firstTotalScore = 0;
+        int secondTotalScore = 0;
+
+        // play every round
+        for (int round = 1; round <= RuleConfig.getRounds(); round++) {
+            deck.shuffle();  // fresh deck every round
+
+            // round info
+            System.out.println("\n--- Round " + round + "\nTarget: " + target);
+            System.out.println(first.getName() + " plays first!");
+
+            // both players play their turn
+            int firstCurScore = playTurn(first, target);
+            int secondCurScore = playTurn(second, target);
+            firstTotalScore += firstCurScore;
+            secondTotalScore += secondCurScore;
+
+            // round winner and total scores
+            displayRoundWinner(first, firstCurScore, second, secondCurScore);
+            System.out.println("Totals: " + first.getName() + " " + firstTotalScore + ", " + second.getName() + " " + secondTotalScore);
+        }
+        return true;
+
+
+
+
+    } // end playMatch
 
 
     private String getUserName(String pTakenName) {
