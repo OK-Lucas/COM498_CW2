@@ -15,21 +15,25 @@ public class PayloadPursuit {
     }
 
 
-
+    // get a valid guess from the user
     private int getGuess(String pName) {
         int guess = 0;
         boolean valid = false;
 
         while (!valid) {
-            System.out.println(pName + ", how many cards do you want to draw? (1-" + deck.getCardsLeft() + ")");
+            int maxGuess = deck.getCardsLeft();
+            if (deck.getCardsLeft() == RuleConfig.getDeckSize()) {
+                maxGuess = RuleConfig.getMaxHand();      // first
+            }
+            System.out.println(pName + ", how many cards do you want to draw? (1-" + maxGuess + ")");
 
             if (input.hasNextInt()) {
                 guess = input.nextInt();
 
-                if (guess >= 1 && guess <= deck.getCardsLeft()) {
+                if (guess >= 1 && guess <= maxGuess) {
                     valid = true;
                 }
-                else { System.out.println("Please enter a number between 1 and " + deck.getCardsLeft());}
+                else { System.out.println("Please enter a number between 1 and " + maxGuess);}
 
             } // end outer if
 
@@ -40,9 +44,11 @@ public class PayloadPursuit {
 
             input.nextLine();       // clears line
         } // end while
+
         return guess;
     }
 
+    // calculates score for round
     private int calcScore(int pTotal, int pTarget) {
         if (pTotal < pTarget) {
             return pTarget - pTotal; // undershoot
@@ -64,8 +70,12 @@ public class PayloadPursuit {
         }
 
         // calculate score and display results
-        int score = calcScore(player.getHandTotal(), target);
+        int total = getAceValue(player, target);
+        int score = calcScore(total, target);
         System.out.println(player);
+        if (total != player.getHandTotal()) {
+            System.out.println("Ace optimised: " + player.getHandTotal() + " -> " + total);
+        }
         System.out.println(player.getName() + " scores " + score);
         return score;
     }
@@ -140,57 +150,70 @@ public class PayloadPursuit {
 
         // target and scores
         int target = RuleConfig.getInitialTarget();
-        int firstTotalScore = 0;
-        int secondTotalScore = 0;
+        int player1TotalScore = 0;
+        int player2TotalScore = 0;
 
         // play every round
         for (int round = 1; round <= RuleConfig.getRounds(); round++) {
             deck.shuffle();  // fresh deck every round
 
             // round info
-            System.out.println("\n--- Round " + round + "-- \nTarget: " + target);
+            System.out.println("\n-- Round " + round + " -- \nTarget: " + target);
             System.out.println(first.getName() + " plays first!");
 
             // both players play their turn
             int firstCurScore = playTurn(first, target);
             int secondCurScore = playTurn(second, target);
-            firstTotalScore += firstCurScore;
-            secondTotalScore += secondCurScore;
+
+            // add each round score to the right player's total
+            if (first == player1) {
+                player1TotalScore += firstCurScore;
+                player2TotalScore += secondCurScore;
+            } else {
+                player1TotalScore += secondCurScore;
+                player2TotalScore += firstCurScore;
+            }
 
             // round winner and total scores
             displayRoundWinner(first, firstCurScore, second, secondCurScore);
-            System.out.println("Totals: " + first.getName() + " " + firstTotalScore + ", " + second.getName() + " " + secondTotalScore);
+            System.out.println("-- Total Scores -- \n" + player1.getName() + ": " + player1TotalScore + "\n " + player2.getName() + ": " + player2TotalScore);
+
+            // new target and new first player for next round
+            target = moveTarget(target, first, second);
+            Player tempPlayer = first;
+            first = second;
+            second = tempPlayer;
         } // end loop
 
         // match winner calculation
         System.out.println("\n--- Match Over ---");
         Player winner;
-        if (firstTotalScore < secondTotalScore) {
-            winner = first;
+        if (player1TotalScore < player2TotalScore) {
+            winner = player1;
 
         }
-        else if (secondTotalScore < firstTotalScore) {
-            winner = second;
+        else if (player2TotalScore < player1TotalScore) {
+            winner = player2;
 
         }
         else {
             System.out.println("The match is a draw!");
-            System.out.println("-- Final Scores --\n " + first.getName() + ": " + firstTotalScore + "\n " + second.getName() + ": " + secondTotalScore);
+            System.out.println("-- Final Scores --\n " + player1.getName() + ": " + player1TotalScore + "\n " + player2.getName() + ": " + player2TotalScore);
             return true;
         }
 
         //display match winner
         System.out.println("The match winner is: " + winner.getName() + "!");
-        System.out.println("-- Final Scores --\n " + first.getName() + ": " + firstTotalScore + "\n " + second.getName() + ": " + secondTotalScore);
+        System.out.println("-- Final Scores --\n " + player1.getName() + ": " + player1TotalScore + "\n " + player2.getName() + ": " + player2TotalScore);
 
         return true;
 
 
 
 
-    } // end playMatch
+    }
 
-
+    // get a valid username from the user
     private String getUserName(String pTakenName) {
         System.out.println("Enter your Username:");
         String userName = input.nextLine().trim();
@@ -201,10 +224,32 @@ public class PayloadPursuit {
         return userName;
     }
 
+    // gives the best result for player when they get an ace
+    private int getAceValue(Player pPlayer, int pTarget) {
+        // aces are 11 by default
+        // get players hand total and score
+        int bestTotal = pPlayer.getHandTotal();
+        int bestScore = calcScore(bestTotal, pTarget);
+
+        // check if changing aces to 1 gives a better score for each ace
+        for (int i = 1; i <= pPlayer.getNumAces(); i++) {
+            int newTotal = pPlayer.getHandTotal() - (10 * i);
+            int newScore = calcScore(newTotal, pTarget);
+            // is its better it is changed
+            if (newScore < bestScore) {
+                bestTotal = newTotal;
+                bestScore = newScore;
+            }
+        }
+        return bestTotal;
+    }
+
+    // general rules
     private void displayRules() {
         System.out.println("The rules are as follows:");
         System.out.println("To win get as close to the target as possible.");
-        System.out.println("Cards are ranked by values e.g. Q♥ = 10 -- 5♣ = 5 -- A♠ = 11");
+        System.out.println("Cards are ranked by values e.g. Q♥ = 10 -- 5♣ = 5");
+        System.out.println("Aces can be 1 or 11, whichever is best for you.");
         System.out.println("If you overshoot the target, your additional points are multiplied by 2.");
         System.out.println("If you hit the target exactly, you get a bonus of -4 points.");
         System.out.println("For example if the target is 50.... \n value of 60 = 20 points \n value of 40 = 10 points \n value of 50 = -4 points");
@@ -220,6 +265,22 @@ public class PayloadPursuit {
         } else {
             System.out.println("It's a draw!");
         }
+    }
+
+    // moves target based on player scores
+    private int moveTarget(int pTarget, Player pFirst, Player pSecond) {
+        int firstHand = getAceValue(pFirst, pTarget);
+        int secondHand = getAceValue(pSecond, pTarget);
+
+        // if both players undershoot, target goes up by 4
+        if (firstHand < pTarget && secondHand < pTarget) {
+            return pTarget + RuleConfig.getShiftTargetUp();
+
+        // if both players overshoot, target goes down by 4
+        } else if (firstHand > pTarget && secondHand > pTarget) {
+            return pTarget - RuleConfig.getShiftTargetDown();
+        }
+        return pTarget;
     }
 
 } // end class

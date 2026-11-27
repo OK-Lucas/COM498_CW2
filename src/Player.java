@@ -8,7 +8,7 @@ public class Player {
     // constructor
     public Player(String pName) {
         name = pName;
-        hand = new Card[RuleConfig.getMaxHand()];
+        hand = new Card[RuleConfig.getDeckSize()];
         numCards = 0;
     } // end Player
 
@@ -35,6 +35,17 @@ public class Player {
     public boolean clearHand() {
         numCards = 0;
         return numCards == 0;
+    }
+
+    // aces in players hand
+    public int getNumAces() {
+        int aces = 0;
+        for (int i = 0; i < numCards; i++) {
+            if (hand[i].getIsAce()) {
+                aces++;
+            }
+        }
+        return aces;
     }
 
     // getter methods
