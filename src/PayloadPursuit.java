@@ -49,7 +49,7 @@ public class PayloadPursuit {
     }
 
     // calculates score for round
-    private int calcScore(int pTotal, int pTarget) {
+    int calcScore(int pTotal, int pTarget) {
         if (pTotal < pTarget) {
             return pTarget - pTotal; // undershoot
         } else if (pTotal > pTarget) {
