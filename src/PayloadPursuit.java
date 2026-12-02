@@ -225,7 +225,7 @@ public class PayloadPursuit {
     }
 
     // gives the best result for player when they get an ace
-    private int getAceValue(Player pPlayer, int pTarget) {
+    int getAceValue(Player pPlayer, int pTarget) {
         // aces are 11 by default
         // get players hand total and score
         int bestTotal = pPlayer.getHandTotal();
@@ -268,7 +268,7 @@ public class PayloadPursuit {
     }
 
     // moves target based on player scores
-    private int moveTarget(int pTarget, Player pFirst, Player pSecond) {
+    int moveTarget(int pTarget, Player pFirst, Player pSecond) {
         int firstHand = getAceValue(pFirst, pTarget);
         int secondHand = getAceValue(pSecond, pTarget);
 
