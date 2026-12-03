@@ -73,7 +73,7 @@ public class PayloadPursuitTests {
 
 
 
-    
+
     // --- Ace optimisation ---
     // Z - no Aces: total unchanged
     @Test
@@ -123,8 +123,63 @@ public class PayloadPursuitTests {
         assertEquals(34, game.getAceValue(makePlayer("A", "A", "A", "A"), 36));
     }
 
+
+
+
     // --- Target shift ---
-    // TODO - both under, both over, split, perfect hit
+    // S - both players under -> target goes up 4
+    @Test
+    void targetBothUnder() {
+        assertEquals(40, game.moveTarget(36, makePlayer("K", "K", "J"), makePlayer("K", "K", "8")));
+    }
+
+    // S - both players over -> target goes down 4
+    @Test
+    void targetBothOver() {
+        assertEquals(32, game.moveTarget(36, makePlayer("K", "K", "K", "J"), makePlayer("K", "K", "K", "8")));
+    }
+
+    // S - one under, one over -> no change
+    @Test
+    void targetSplit() {
+        assertEquals(36, game.moveTarget(36, makePlayer("K", "K", "J"), makePlayer("K", "K", "K", "J")));
+    }
+
+    // S - perfect hit + under -> no change
+    @Test
+    void targetPerfectAndUnder() {
+        assertEquals(36, game.moveTarget(36, makePlayer("K", "K", "K", "6"), makePlayer("K", "K", "J")));
+    }
+
+    // S - both perfect hits -> no change
+    @Test
+    void targetBothPerfect() {
+        assertEquals(36, game.moveTarget(36, makePlayer("K", "K", "K", "6"), makePlayer("K", "K", "K", "6")));
+    }
+
+    // B - both one under (35) -> still counts as both under
+    @Test
+    void targetBothOneUnder() {
+        assertEquals(40, game.moveTarget(36, makePlayer("K", "K", "K", "5"), makePlayer("K", "K", "K", "5")));
+    }
+
+    // B - both one over (37) -> still counts as both over
+    @Test
+    void targetBothOneOver() {
+        assertEquals(32, game.moveTarget(36, makePlayer("K", "K", "K", "7"), makePlayer("K", "K", "K", "7")));
+    }
+
+    // I - uses the Ace-optimised total: A K K K = 41 over, but Ace as 1 = 31 under
+    @Test
+    void targetUsesAceTotal() {
+        assertEquals(40, game.moveTarget(36, makePlayer("A", "K", "K", "K"), makePlayer("K", "K", "J")));
+    }
+
+    // M - works from a target that has already moved (40 -> 44)
+    @Test
+    void targetAlreadyMoved() {
+        assertEquals(44, game.moveTarget(40, makePlayer("K", "K", "J"), makePlayer("K", "K", "8")));
+    }
 
 
 
