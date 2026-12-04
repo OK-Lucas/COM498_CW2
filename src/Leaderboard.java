@@ -103,7 +103,6 @@ public class Leaderboard {
     public int getNumPlayers() {
         return numPlayers;
     }
-
     // end getter methods
 
 } // end class

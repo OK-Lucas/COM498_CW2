@@ -4,12 +4,16 @@ public class Player {
     private String name;
     private Card[] hand;
     private int numCards;
+    private int wins;
+    private int matchesPlayed;
 
     // constructor
     public Player(String pName) {
         name = pName;
         hand = new Card[RuleConfig.getDeckSize()];
         numCards = 0;
+        wins = 0;
+        matchesPlayed = 0;
     } // end Player
 
     // false if the name is blank or too long
@@ -28,6 +32,18 @@ public class Player {
         }
         hand[numCards] = pCard;
         numCards++;
+        return true;
+    }
+
+    // add one win to the player's tally
+    public boolean addWin() {
+        wins++;
+        return true;
+    }
+
+    // add one match played
+    public boolean addMatch() {
+        matchesPlayed++;
         return true;
     }
 
@@ -63,6 +79,22 @@ public class Player {
             total += hand[i].getValue();
         }
         return total;
+    }
+
+    public int getWins() {
+        return wins;
+    }
+
+    public int getMatchesPlayed() {
+        return matchesPlayed;
+    }
+
+    public double getWinPercentage() {
+        // no matches yet - avoid dividing by zero
+        if (matchesPlayed == 0) {
+            return 0;
+        }
+        return (wins * 100.0) / matchesPlayed;
     }
     // end getter methods
 
