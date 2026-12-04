@@ -4,6 +4,7 @@ public class PayloadPursuit {
 
     // IVC
     private Deck deck;
+    private Leaderboard leaderboard;
     private Scanner input;
     private Random random;
 
@@ -12,6 +13,7 @@ public class PayloadPursuit {
         deck = new Deck();
         input = new Scanner(System.in);
         random = new Random();
+        leaderboard = new Leaderboard();
     }
 
 

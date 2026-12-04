@@ -89,6 +89,24 @@ public class Leaderboard {
         }
     }
 
+    // head-to-head stats for two players - false if either isn't found
+    public boolean comparePlayers(String pName1, String pName2) {
+        Player player1 = searchPlayer(pName1);
+        Player player2 = searchPlayer(pName2);
+
+        // both must exist
+        if (player1 == null || player2 == null) {
+            System.out.println("One or more players not found");
+            return false;
+        }
+        // display players
+        System.out.println("\n       --- Compare Players ---");
+        System.out.printf("%-14s%-10s%-8s%s%n", "Name", "Matches", "Wins", "Win %");
+        System.out.printf("%-14s%-10d%-8d%.1f%%%n", player1.getName(), player1.getMatchesPlayed(), player1.getWins(), player1.getWinPercentage());
+        System.out.printf("%-14s%-10d%-8d%.1f%%%n", player2.getName(), player2.getMatchesPlayed(), player2.getWins(), player2.getWinPercentage());
+        return true;
+    }
+
     // getter methods
 
     public Player getPlayer(int pIndex) {
@@ -104,23 +122,6 @@ public class Leaderboard {
         return numPlayers;
     }
 
-    // head-to-head stats for two players - false if either isn't found
-    public boolean comparePlayers(String pName1, String pName2) {
-        Player player1 = searchPlayer(pName1);
-        Player player2 = searchPlayer(pName2);
-
-        // both must exist
-        if (player1 == null || player2 == null) {
-            System.out.println("One or more players not found");
-            return false;
-        }
-
-        System.out.println("\n--- Compare Players ---");
-        System.out.printf("%-14s%-10s%-8s%s%n", "Name", "Matches", "Wins", "Win %");
-        System.out.printf("%-14s%-10d%-8d%.1f%%%n", player1.getName(), player1.getMatchesPlayed(), player1.getWins(), player1.getWinPercentage());
-        System.out.printf("%-14s%-10d%-8d%.1f%%%n", player2.getName(), player2.getMatchesPlayed(), player2.getWins(), player2.getWinPercentage());
-        return true;
-    }
     // end getter methods
 
 } // end class
