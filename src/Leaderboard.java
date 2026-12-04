@@ -1,0 +1,122 @@
+public class Leaderboard {
+
+    // IVC
+    private Player[] players;
+    private int numPlayers;
+
+    // constructor
+    public Leaderboard() {
+        players = new Player[RuleConfig.getMaxPlayers()];
+        numPlayers = 0;
+    }
+
+
+    // add a new player - false if the leaderboard is full
+    public boolean addPlayer(Player pPlayer) {
+        // no player given or leaderboard is full it returns false
+        if (pPlayer == null || numPlayers >= players.length) {
+            return false;
+        }
+        players[numPlayers] = pPlayer;
+        numPlayers++;
+        return true;
+    }
+
+    // find a player by name
+    public Player searchPlayer(String pName) {
+        boolean found = false;
+        int index = 0;
+
+        //search
+        while (!found && index < numPlayers) {
+            if (players[index].getName().equalsIgnoreCase(pName)) {
+                found = true;
+            } else {
+                index++;
+            }
+        }
+
+        // player found
+        if (found) {
+            return players[index];
+        }
+        // player not found
+        return null;
+    }
+
+    // sort players by wins,
+    public boolean rankPlayers() {
+
+        for (int i = 1; i < numPlayers; i++) {
+            Player curPlayer = players[i];
+            int index = i - 1;
+
+            // move players
+            while (index >= 0 && players[index].getWins() < curPlayer.getWins()) {
+                players[index + 1] = players[index];
+                index--;
+            }
+            players[index + 1] = curPlayer;   // drop into the gap
+        }
+
+        return true;
+    }
+
+    // print every player with their wins, most first
+    public void displayLeaderboard() {
+
+        // no players to display
+        if (numPlayers == 0) {
+            System.out.println("No Saved PLayers");
+            return;
+        }
+
+        rankPlayers(); // sort players by wins
+
+        // display leaderboard
+        System.out.println("\n--- Leaderboard ---");
+        System.out.printf("%-6s%-14s%s%n", "Rank", "Name", "Wins");
+        for (int i = 0; i < numPlayers; i++) {
+            System.out.printf("%-6d%-14s%d%n", i + 1, players[i].getName(), players[i].getWins());
+        }
+    }
+
+    // print players with more than x wins
+    public void displayPlayersAbove(int pWins) {
+
+        rankPlayers();
+        boolean anyFound = false;
+
+        // display players
+        System.out.println("\n--- Players with more than " + pWins + " wins ---");
+        for (int i = 0; i < numPlayers; i++) {
+            if (players[i].getWins() > pWins) {
+                System.out.println(players[i].getName() + " - " + players[i].getWins() + " wins");
+                anyFound = true;
+            }
+        }
+
+        // no players
+        if (!anyFound) {
+            System.out.println("No players have more than " + pWins + " wins");
+        }
+    }
+
+    // getter methods
+
+    public Player getPlayer(int pIndex) {
+        // boundary check
+        if (pIndex < 0 || pIndex >= numPlayers) {
+            return null;
+        }
+        // return the player
+        return players[pIndex];
+    }
+
+    public int getNumPlayers() {
+        return numPlayers;
+    }
+
+    // end getter methods
+
+} // end class
