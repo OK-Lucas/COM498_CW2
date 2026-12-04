@@ -24,24 +24,11 @@ public class Leaderboard {
 
     // find a player by name
     public Player searchPlayer(String pName) {
-        boolean found = false;
-        int index = 0;
-
-        //search
-        while (!found && index < numPlayers) {
-            if (players[index].getName().equalsIgnoreCase(pName)) {
-                found = true;
-            } else {
-                index++;
-            }
+        int index = findIndex(pName);
+        if (index == -1) {
+            return null;
         }
-
-        // player found
-        if (found) {
-            return players[index];
-        }
-        // player not found
-        return null;
+        return players[index];
     }
 
     // sort players by wins,
