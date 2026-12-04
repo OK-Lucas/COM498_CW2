@@ -16,6 +16,22 @@ public class PayloadPursuit {
         leaderboard = new Leaderboard();
     }
 
+    // check if player ecists or makes one
+    private Player loadPlayer(String pName) {
+        // does player exist
+        Player player = leaderboard.searchPlayer(pName);
+
+        // make player if not found
+        if (player == null) {
+            player = new Player(pName);
+            leaderboard.addPlayer(player);
+            System.out.println("Welcome, " + pName + "!");
+        } else {
+            // player found
+            System.out.println("Welcome back, " + player.getName() + "! \nWins so far: " + player.getWins());
+        }
+        return player;
+    }
 
     // get a valid guess from the user
     private int getGuess(String pName) {
@@ -103,6 +119,7 @@ public class PayloadPursuit {
         // play round
         playTurn(player, target);
 
+        leaderboard.addPlayer(player);
         return true;
     }
 
@@ -139,8 +156,8 @@ public class PayloadPursuit {
     // Level 3 - two players, multiple rounds
     public boolean playMatch() {
         // load players
-        Player player1 = new Player(getUserName(""));
-        Player player2 = new Player(getUserName(player1.getName()));
+        Player player1 = loadPlayer(getUserName(""));
+        Player player2 = loadPlayer(getUserName(player1.getName()));
 
         // random first player
         Player first = player1;
@@ -189,6 +206,11 @@ public class PayloadPursuit {
 
         // match winner calculation
         System.out.println("\n--- Match Over ---");
+
+        // both players played a match
+        player1.addMatch();
+        player2.addMatch();
+
         Player winner;
         if (player1TotalScore < player2TotalScore) {
             winner = player1;
@@ -203,6 +225,8 @@ public class PayloadPursuit {
             System.out.println("-- Final Scores --\n " + player1.getName() + ": " + player1TotalScore + "\n " + player2.getName() + ": " + player2TotalScore);
             return true;
         }
+
+        winner.addWin();
 
         //display match winner
         System.out.println("The match winner is: " + winner.getName() + "!");

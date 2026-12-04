@@ -22,6 +22,27 @@ public class Leaderboard {
         return true;
     }
 
+    // position of a player by name - -1 if not found
+    private int findIndex(String pName) {
+        boolean found = false;
+        int index = 0;
+
+        // search for the player
+        while (!found && index < numPlayers) {
+            if (players[index].getName().equalsIgnoreCase(pName)) {
+                found = true;
+            } else {
+                index++;
+            }
+        }
+
+        // return the index if found, -1 if not
+        if (found) {
+            return index;
+        }
+        return -1;
+    }
+
     // find a player by name
     public Player searchPlayer(String pName) {
         int index = findIndex(pName);
@@ -29,6 +50,24 @@ public class Leaderboard {
             return null;
         }
         return players[index];
+    }
+
+    // remove a player by name - false if not found
+    public boolean removePlayer(String pName) {
+        //search for a player
+        int index = findIndex(pName);
+        if (index == -1) {
+            // player not found
+            return false;
+        }
+
+        // shift everyone after them one place left
+        for (int i = index; i < numPlayers - 1; i++) {
+            players[i] = players[i + 1];
+        // clear the old last slot
+        players[numPlayers - 1] = null;
+        numPlayers--;
+        return true;
     }
 
     // sort players by wins,
@@ -104,6 +143,21 @@ public class Leaderboard {
         System.out.printf("%-14s%-10s%-8s%s%n", "Name", "Matches", "Wins", "Win %");
         System.out.printf("%-14s%-10d%-8d%.1f%%%n", player1.getName(), player1.getMatchesPlayed(), player1.getWins(), player1.getWinPercentage());
         System.out.printf("%-14s%-10d%-8d%.1f%%%n", player2.getName(), player2.getMatchesPlayed(), player2.getWins(), player2.getWinPercentage());
+        return true;
+    }
+
+    // show one player's history - false if not found
+    public boolean displayPlayer(String pName) {
+        Player player = searchPlayer(pName);
+        if (player == null) {
+            System.out.println("No player called " + pName + " found");
+            return false;
+        }
+
+        System.out.println("\n--- " + player.getName() + " ---");
+        System.out.println("Matches played: " + player.getMatchesPlayed());
+        System.out.println("Wins: " + player.getWins());
+        System.out.printf("Win rate: %.1f%%%n", player.getWinPercentage());
         return true;
     }
 
