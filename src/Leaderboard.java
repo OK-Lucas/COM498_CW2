@@ -64,6 +64,8 @@ public class Leaderboard {
         // shift everyone after them one place left
         for (int i = index; i < numPlayers - 1; i++) {
             players[i] = players[i + 1];
+        }
+
         // clear the old last slot
         players[numPlayers - 1] = null;
         numPlayers--;

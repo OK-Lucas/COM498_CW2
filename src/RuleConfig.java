@@ -10,6 +10,7 @@ public class RuleConfig {
     private static final int maxUserName = 12;
     private static final int shiftTargetUp = 4;
     private static final int shiftTargetDown = 4;
+    private static final int maxPlayers = 100;
 
 
     //getter methods
@@ -19,6 +20,10 @@ public class RuleConfig {
 
     public static int getMaxHand() {
         return maxHand;
+    }
+
+    public static String getVariant() {
+        return variant;
     }
 
     public static int getRounds() {
@@ -47,6 +52,10 @@ public class RuleConfig {
 
     public static int getShiftTargetDown() {
         return shiftTargetDown;
+    }
+
+    public static int getMaxPlayers() {
+        return maxPlayers;
     }
 
     // end getter methods

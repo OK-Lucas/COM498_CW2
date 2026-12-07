@@ -16,6 +16,14 @@ public class PayloadPursuit {
         leaderboard = new Leaderboard();
     }
 
+    // constructor used by the menu
+    public PayloadPursuit(Scanner pInput, Leaderboard pLeaderboard) {
+        deck = new Deck();
+        input = pInput;
+        random = new Random();
+        leaderboard = pLeaderboard;
+    }
+
     // check if player ecists or makes one
     private Player loadPlayer(String pName) {
         // does player exist

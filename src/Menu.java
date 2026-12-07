@@ -1,5 +1,110 @@
+import java.util.Scanner;
+
 public class Menu {
 
+    // IVC
+    private Scanner input;
+    private Leaderboard leaderboard;
+    private PayloadPursuit game;
+
+    // constructor
+    public Menu() {
+        input = new Scanner(System.in);
+        leaderboard = new Leaderboard();
+        game = new PayloadPursuit(input, leaderboard);
+    } // end Menu
+
+    // main menu - loops until the user picks Exit
+    public boolean runMenu() {
+        System.out.println("--- Payload Pursuit! ---");
+
+        // main menu loop
+        int choice = 0;
+        while (choice != 8) {
+            displayOptions();
+            choice = getNumber("Choose an option (1-8):", 1, 8);
+
+            // play a match
+            if (choice == 1) {
+                game.playMatch();
+
+            // display the leaderboard
+            } else if (choice == 2) {
+                leaderboard.displayLeaderboard();
+
+            // run a simulation
+            } else if (choice == 3) {
+                System.out.println("Simulation coming soon");
+
+            // compare two players
+            } else if (choice == 4) {
+                System.out.println("Enter the first player's name:");
+                String strName1 = input.nextLine().trim();
+                System.out.println("Enter the second player's name:");
+                String strName2 = input.nextLine().trim();
+                leaderboard.comparePlayers(strName1, strName2);
+
+            // search for a player
+            } else if (choice == 5) {
+                System.out.println("Enter the player's name:");
+                leaderboard.displayPlayer(input.nextLine().trim());
+
+            // display players with more than x wins
+            } else if (choice == 6) {
+                int wins = getNumber("Show players with more than how many wins?", 0, 1000);
+                leaderboard.displayPlayersAbove(wins);
+
+            // remove a player
+            } else if (choice == 7) {
+                System.out.println("Enter the player's name to remove:");
+                String strName = input.nextLine().trim();
+                if (leaderboard.removePlayer(strName)) {
+                    System.out.println(strName + " removed");
+                } else {
+                    System.out.println("No player called " + strName + " found");
+                }
+            }
+        }
+        // exit
+        System.out.println("Exiting the game...");
+        return true;
+    }
+
+    // print the menu options
+    private void displayOptions() {
+        System.out.println("\n--- Main Menu ---");
+        System.out.println("1. Play Match");
+        System.out.println("2. View Leaderboard");
+        System.out.println("3. Run a Simulation");
+        System.out.println("4. Compare Two Players");
+        System.out.println("5. Search Player History");
+        System.out.println("6. List Players with > x Match Wins");
+        System.out.println("7. Remove Player");
+        System.out.println("8. Exit");
+    }
+
+    // ask for a whole number between min and max
+    private int getNumber(String pPrompt, int pMin, int pMax) {
+        int number = 0;
+        boolean valid = false;
+        // loop until a valid number is entered
+        while (!valid) {
+            System.out.println(pPrompt);
+            if (input.hasNextInt()) {
+                number = input.nextInt();
+                if (number >= pMin && number <= pMax) {
+                    valid = true;
+                } else {
+                    System.out.println("Please enter a number between " + pMin + " and " + pMax);
+                }
+            } else {
+                System.out.println("That's not a valid number, try again");
+            }
+
+            // clears line
+            input.nextLine();
+        }
+        return number;
+    }
 
 } // end class
-

@@ -4,8 +4,8 @@
 public class Main {
 
     public static void main(String[] args) {
-        PayloadPursuit game = new PayloadPursuit();
-        game.playMatch();
+        Menu menu = new Menu();
+        menu.runMenu();
         // testing code so far REMOVE LATER
     } // end main
 
