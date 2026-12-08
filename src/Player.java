@@ -6,6 +6,7 @@ public class Player {
     private int numCards;
     private int wins;
     private int matchesPlayed;
+    private boolean isBot;
 
     // constructor
     public Player(String pName) {
@@ -14,6 +15,17 @@ public class Player {
         numCards = 0;
         wins = 0;
         matchesPlayed = 0;
+        isBot = false;
+    } // end Player
+
+    // constructor for bot players
+    public Player(String pName, boolean pIsBot) {
+        name = pName;
+        hand = new Card[RuleConfig.getDeckSize()];
+        numCards = 0;
+        wins = 0;
+        matchesPlayed = 0;
+        isBot = pIsBot;
     } // end Player
 
     // false if the name is blank or too long
@@ -95,6 +107,10 @@ public class Player {
             return 0;
         }
         return (wins * 100.0) / matchesPlayed;
+    }
+
+    public boolean getIsBot() {
+        return isBot;
     }
     // end getter methods
 

@@ -7,6 +7,7 @@ public class PayloadPursuit {
     private Leaderboard leaderboard;
     private Scanner input;
     private Random random;
+    private int lastGuess;
 
     // constructor
     public PayloadPursuit() {
@@ -91,6 +92,7 @@ public class PayloadPursuit {
 
         // get guess and draw cards
         int guess = getGuess(player.getName());
+        lastGuess = guess;      // remembered for the bot going second
         for (int i = 0; i < guess; i++) {
             player.addCard(deck.dealCard());
         }
@@ -127,7 +129,6 @@ public class PayloadPursuit {
         // play round
         playTurn(player, target);
 
-        leaderboard.addPlayer(player);
         return true;
     }
 
@@ -315,11 +316,33 @@ public class PayloadPursuit {
         if (firstHand < pTarget && secondHand < pTarget) {
             return pTarget + RuleConfig.getShiftTargetUp();
 
-        // if both players overshoot, target goes down by 4
+            // if both players overshoot, target goes down by 4
         } else if (firstHand > pTarget && secondHand > pTarget) {
             return pTarget - RuleConfig.getShiftTargetDown();
         }
         return pTarget;
+    }
+
+    // the bot picks how many cards to draw
+    private int getBotGuess(String pName) {
+        int guess;
+
+        if (deck.getCardsLeft() == RuleConfig.getDeckSize()) {
+            // bot goes first - random number between min and max (2-6)
+            guess = random.nextInt(RuleConfig.getBotGuessMax() - RuleConfig.getBotGuessMin() + 1)
+                    + RuleConfig.getBotGuessMin();
+        } else {
+            // bot goes second - first player's guess + 2
+            guess = lastGuess + RuleConfig.getBotSecondOffset();
+        }
+
+        // never more than the cards left
+        if (guess > deck.getCardsLeft()) {
+            guess = deck.getCardsLeft();
+        }
+
+        System.out.println(pName + " draws " + guess + " cards");
+        return guess;
     }
 
 } // end class

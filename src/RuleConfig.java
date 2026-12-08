@@ -11,6 +11,9 @@ public class RuleConfig {
     private static final int shiftTargetUp = 4;
     private static final int shiftTargetDown = 4;
     private static final int maxPlayers = 100;
+    private static final int botGuessMin = 2;
+    private static final int botGuessMax = 6;
+    private static final int botSecondOffset = 2;
 
 
     //getter methods
@@ -56,6 +59,18 @@ public class RuleConfig {
 
     public static int getMaxPlayers() {
         return maxPlayers;
+    }
+
+    public static int getBotGuessMin() {
+        return botGuessMin;
+    }
+
+    public static int getBotGuessMax() {
+        return botGuessMax;
+    }
+
+    public static int getBotSecondOffset() {
+        return botSecondOffset;
     }
 
     // end getter methods
