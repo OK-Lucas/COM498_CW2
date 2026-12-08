@@ -8,6 +8,7 @@ public class PayloadPursuit {
     private Scanner input;
     private Random random;
     private int lastGuess;
+    private boolean simulating;     // true while a simulation runs - no pauses or bot messages
     private static final int pauseTime = 800;     // milliseconds between steps
     private static final int cardPauseTime = 600;  // milliseconds between each card
 
@@ -363,17 +364,145 @@ public class PayloadPursuit {
             guess = deck.getCardsLeft();
         }
 
-        System.out.println(pName + " draws " + guess + " cards");
+        if (!simulating) {
+            System.out.println(pName + " draws " + guess + " cards");
+        }
         return guess;
     }
 
     // waits a moment so the output is easier to follow
     private void pause(int pTime) {
+        if (simulating) {
+            return;     // no waiting during a simulation
+        }
         try {
             Thread.sleep(pTime);
         } catch (InterruptedException e) {
             // ignore - just carry on without waiting
         }
+    }
+
+    // Level 6 - bots play each other, results shown but not saved
+    public boolean runSimulation(int pMatches) {
+        simulating = true;
+
+        // make the bots - BotPlayer1 to BotPlayer10
+        Player[] bots = new Player[RuleConfig.getNumBots()];
+        for (int i = 0; i < bots.length; i++) {
+            bots[i] = new Player("BotPlayer" + (i + 1), true);
+        }
+
+        // play each match between two different random bots
+        int draws = 0;
+        for (int match = 1; match <= pMatches; match++) {
+            int index1 = random.nextInt(bots.length);
+            int index2 = random.nextInt(bots.length);
+            while (index2 == index1) {
+                index2 = random.nextInt(bots.length);    // must be a different bot
+            }
+            if (!simulateMatch(match, bots[index1], bots[index2])) {
+                draws++;
+            }
+        }
+
+        // summary - a separate leaderboard just for this simulation, never saved
+        Leaderboard simResults = new Leaderboard();
+        for (int i = 0; i < bots.length; i++) {
+            if (bots[i].getMatchesPlayed() > 0) {
+                simResults.addPlayer(bots[i]);
+            }
+        }
+        System.out.println("\n=== Simulation Results (" + pMatches + " matches) ===");
+        simResults.displayLeaderboard();
+        System.out.println("Draws: " + draws);
+
+        simulating = false;
+        return true;
+    }
+
+    // one simulated match with a round-by-round table - false if it's a draw
+    private boolean simulateMatch(int pMatchNum, Player player1, Player player2) {
+        System.out.println("\n-- Match " + pMatchNum + " -- " + player1.getName() + " vs " + player2.getName());
+        System.out.printf("%-7s%-14s%-7s%-7s%-6s%s%n", "Round", "Name", "Cards", "Score", "Ace", "Result");
+
+        // random first player
+        Player first = player1;
+        Player second = player2;
+        if (random.nextBoolean()) {
+            first = player2;
+            second = player1;
+        }
+
+        int target = RuleConfig.getInitialTarget();
+        int player1TotalScore = 0;
+        int player2TotalScore = 0;
+
+        for (int round = 1; round <= RuleConfig.getRounds(); round++) {
+            deck.shuffle();
+            int firstScore = simulateTurn(first, target);
+            int secondScore = simulateTurn(second, target);
+
+            // one line per bot
+            displaySimRow(round, first, firstScore, secondScore, target);
+            displaySimRow(round, second, secondScore, firstScore, target);
+
+            // add each round score to the right player's total
+            if (first == player1) {
+                player1TotalScore += firstScore;
+                player2TotalScore += secondScore;
+            } else {
+                player1TotalScore += secondScore;
+                player2TotalScore += firstScore;
+            }
+
+            target = moveTarget(target, first, second);
+            Player tempPlayer = first;
+            first = second;
+            second = tempPlayer;
+        }
+
+        player1.addMatch();
+        player2.addMatch();
+
+        // match result
+        System.out.println("Totals: " + player1.getName() + " " + player1TotalScore + ", " + player2.getName() + " " + player2TotalScore);
+        if (player1TotalScore < player2TotalScore) {
+            player1.addWin();
+            System.out.println("Winner: " + player1.getName());
+        } else if (player2TotalScore < player1TotalScore) {
+            player2.addWin();
+            System.out.println("Winner: " + player2.getName());
+        } else {
+            System.out.println("Draw");
+            return false;
+        }
+        return true;
+    }
+
+    // a bot's turn with no printing - returns the score
+    private int simulateTurn(Player pBot, int pTarget) {
+        pBot.clearHand();
+        int guess = getBotGuess(pBot.getName());
+        lastGuess = guess;
+        for (int i = 0; i < guess; i++) {
+            pBot.addCard(deck.dealCard());
+        }
+        return calcScore(getAceValue(pBot, pTarget), pTarget);
+    }
+
+    // one row of the simulation table
+    private void displaySimRow(int pRound, Player pBot, int pScore, int pOtherScore, int pTarget) {
+        String strAce = "No";
+        if (getAceValue(pBot, pTarget) != pBot.getHandTotal()) {
+            strAce = "Yes";
+        }
+        String strResult = "Draw";
+        if (pScore < pOtherScore) {
+            strResult = "Won";
+        } else if (pScore > pOtherScore) {
+            strResult = "Lost";
+        }
+        System.out.printf("%-7d%-14s%-7d%-7d%-6s%s%n", pRound, pBot.getName(), pBot.getNumCards(), pScore, strAce, strResult);
     }
 
 } // end class

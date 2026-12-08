@@ -6,7 +6,7 @@ public class Main {
     public static void main(String[] args) {
         Menu menu = new Menu();
         menu.runMenu();
-        // testing code so far REMOVE LATER
+
     } // end main
 
 } // end class

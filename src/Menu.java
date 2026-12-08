@@ -28,15 +28,16 @@ public class Menu {
             if (choice == 1) {
                 playMatchMenu();
 
-            // display the leaderboard
+                // display the leaderboard
             } else if (choice == 2) {
                 leaderboard.displayLeaderboard();
 
-            // run a simulation
+                // run a simulation
             } else if (choice == 3) {
-                System.out.println("Simulation coming soon");
+                int matches = getNumber("How many matches to simulate? (1-100)", 1, 100);
+                game.runSimulation(matches);
 
-            // compare two players
+                // compare two players
             } else if (choice == 4) {
                 System.out.println("Enter the first player's name:");
                 String strName1 = input.nextLine().trim();
@@ -44,17 +45,17 @@ public class Menu {
                 String strName2 = input.nextLine().trim();
                 leaderboard.comparePlayers(strName1, strName2);
 
-            // search for a player
+                // search for a player
             } else if (choice == 5) {
                 System.out.println("Enter the player's name:");
                 leaderboard.displayPlayer(input.nextLine().trim());
 
-            // display players with more than x wins
+                // display players with more than x wins
             } else if (choice == 6) {
                 int wins = getNumber("Show players with more than how many wins?", 0, 1000);
                 leaderboard.displayPlayersAbove(wins);
 
-            // remove a player
+                // remove a player
             } else if (choice == 7) {
                 System.out.println("Enter the player's name to remove:");
                 String strName = input.nextLine().trim();
@@ -111,7 +112,7 @@ public class Menu {
     private void playMatchMenu() {
         System.out.println("\n--- Match Options ---");
         System.out.println("1. One player - single round");
-        System.out.println("2. One player - vs bot)");
+        System.out.println("2. One player - vs bot");
         System.out.println("3. Two player - single round");
         System.out.println("4. Two player - 5 round");
         System.out.println("5. Back");

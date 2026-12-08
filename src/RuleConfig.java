@@ -14,6 +14,7 @@ public class RuleConfig {
     private static final int botGuessMin = 2;
     private static final int botGuessMax = 6;
     private static final int botSecondOffset = 2;
+    private static final int numBots = 10;
 
 
     //getter methods
@@ -71,6 +72,10 @@ public class RuleConfig {
 
     public static int getBotSecondOffset() {
         return botSecondOffset;
+    }
+
+    public static int getNumBots() {
+        return numBots;
     }
 
     // end getter methods
