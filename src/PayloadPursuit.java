@@ -161,8 +161,13 @@ public class PayloadPursuit {
         return true;
     }
 
+    public boolean playVsBot() {
+
+        return true;
+    }
+
     // Level 3 - two players, multiple rounds
-    public boolean playMatch() {
+    public boolean multiRound() {
         // load players
         Player player1 = loadPlayer(getUserName(""));
         Player player2 = loadPlayer(getUserName(player1.getName()));

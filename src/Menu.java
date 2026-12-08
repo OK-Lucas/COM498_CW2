@@ -26,7 +26,7 @@ public class Menu {
 
             // play a match
             if (choice == 1) {
-                game.playMatch();
+                playMatchMenu();
 
             // display the leaderboard
             } else if (choice == 2) {
@@ -110,20 +110,23 @@ public class Menu {
     // sub-menu for option 1 - pick a game mode
     private void playMatchMenu() {
         System.out.println("\n--- Match Options ---");
-        System.out.println("1. One player (solo)");
-        System.out.println("2. One player (vs bot)");
-        System.out.println("3. Two player");
-        System.out.println("4. Back");
-        int choice = getNumber("Choose a mode (1-4):", 1, 4);
+        System.out.println("1. One player - single round");
+        System.out.println("2. One player - vs bot)");
+        System.out.println("3. Two player - single round");
+        System.out.println("4. Two player - 5 round");
+        System.out.println("5. Back");
+        int choice = getNumber("Choose a mode (1-5):", 1, 5);
 
         if (choice == 1) {
-            game.playSolo();
+            game.playSingleRound();
         } else if (choice == 2) {
             game.playVsBot();
         } else if (choice == 3) {
-            game.playMatch();
+            game.playTwoPlayer();
+        } else if (choice == 4) {
+            game.multiRound();
         }
-        // 4 - back to the main menu
+
     }
 
 } // end class
