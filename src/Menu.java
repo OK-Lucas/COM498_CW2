@@ -107,4 +107,23 @@ public class Menu {
         return number;
     }
 
+    // sub-menu for option 1 - pick a game mode
+    private void playMatchMenu() {
+        System.out.println("\n--- Match Options ---");
+        System.out.println("1. One player (solo)");
+        System.out.println("2. One player (vs bot)");
+        System.out.println("3. Two player");
+        System.out.println("4. Back");
+        int choice = getNumber("Choose a mode (1-4):", 1, 4);
+
+        if (choice == 1) {
+            game.playSolo();
+        } else if (choice == 2) {
+            game.playVsBot();
+        } else if (choice == 3) {
+            game.playMatch();
+        }
+        // 4 - back to the main menu
+    }
+
 } // end class
