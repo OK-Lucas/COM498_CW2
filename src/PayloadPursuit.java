@@ -8,6 +8,8 @@ public class PayloadPursuit {
     private Scanner input;
     private Random random;
     private int lastGuess;
+    private static final int pauseTime = 800;     // milliseconds between steps
+    private static final int cardPauseTime = 600;  // milliseconds between each card
 
     // constructor
     public PayloadPursuit() {
@@ -41,6 +43,7 @@ public class PayloadPursuit {
         }
         return player;
     }
+
 
     // get a valid guess from the user
     private int getGuess(String pName) {
@@ -91,20 +94,34 @@ public class PayloadPursuit {
         player.clearHand();   // empty hand
 
         // get guess and draw cards
-        int guess = getGuess(player.getName());
-        lastGuess = guess;      // remembered for the bot going second
-        for (int i = 0; i < guess; i++) {
-            player.addCard(deck.dealCard());
+        int guess;
+        if (player.getIsBot()) {
+            guess = getBotGuess(player.getName());     // bot picks
+        } else {
+            guess = getGuess(player.getName());        // person types
         }
+
+        lastGuess = guess;      // remembered for the bot going second
+
+        // deal the cards one at a time
+        System.out.print(player.getName() + ":");
+        for (int i = 0; i < guess; i++) {
+            Card card = deck.dealCard();
+            player.addCard(card);
+            System.out.print(" " + card);
+            pause(cardPauseTime);
+        }
+        System.out.println(" = " + player.getHandTotal());
 
         // calculate score and display results
         int total = getAceValue(player, target);
         int score = calcScore(total, target);
-        System.out.println(player);
         if (total != player.getHandTotal()) {
             System.out.println("Ace optimised: " + player.getHandTotal() + " -> " + total);
         }
         System.out.println(player.getName() + " scores " + score);
+        System.out.println();   // gap after each turn
+        pause(pauseTime);
         return score;
     }
 
@@ -115,12 +132,8 @@ public class PayloadPursuit {
 
         System.out.println("Welcome to Payload Pursuit!");
 
-        // user name
-        String userName = getUserName("");
-
-        // greet user
-        System.out.println("Welcome " + userName + "!");
-        Player player = new Player(userName);
+        // load player (added to the leaderboard if new)
+        Player player = loadPlayer(getUserName(""));
 
         // display target
         System.out.println("Your target is: " + target);
@@ -141,8 +154,8 @@ public class PayloadPursuit {
         System.out.println("Welcome to Payload Pursuit!");
 
         // two different usernames
-        Player player1 = new Player(getUserName(""));
-        Player player2 = new Player(getUserName(player1.getName()));
+        Player player1 = loadPlayer(getUserName(""));
+        Player player2 = loadPlayer(getUserName(player1.getName()));
 
         // random first player
         Player first = player1;
@@ -162,16 +175,22 @@ public class PayloadPursuit {
         return true;
     }
 
+    // one player vs the computer - full match
     public boolean playVsBot() {
-
-        return true;
+        Player player = loadPlayer(getUserName("Computer"));     // can't be called Computer
+        Player bot = new Player("Computer", true);              // new bot each match, not saved
+        return playMatch(player, bot);
     }
 
     // Level 3 - two players, multiple rounds
     public boolean multiRound() {
-        // load players
         Player player1 = loadPlayer(getUserName(""));
         Player player2 = loadPlayer(getUserName(player1.getName()));
+        return playMatch(player1, player2);
+    }
+
+    // plays a full match between any two players
+    private boolean playMatch(Player player1, Player player2) {
 
         // random first player
         Player first = player1;
@@ -209,7 +228,9 @@ public class PayloadPursuit {
 
             // round winner and total scores
             displayRoundWinner(first, firstCurScore, second, secondCurScore);
+            System.out.println();
             System.out.println("-- Total Scores -- \n" + player1.getName() + ": " + player1TotalScore + "\n " + player2.getName() + ": " + player2TotalScore);
+            pause(pauseTime);
 
             // new target and new first player for next round
             target = moveTarget(target, first, second);
@@ -219,6 +240,7 @@ public class PayloadPursuit {
         } // end loop
 
         // match winner calculation
+        pause(pauseTime);
         System.out.println("\n--- Match Over ---");
 
         // both players played a match
@@ -343,6 +365,15 @@ public class PayloadPursuit {
 
         System.out.println(pName + " draws " + guess + " cards");
         return guess;
+    }
+
+    // waits a moment so the output is easier to follow
+    private void pause(int pTime) {
+        try {
+            Thread.sleep(pTime);
+        } catch (InterruptedException e) {
+            // ignore - just carry on without waiting
+        }
     }
 
 } // end class
