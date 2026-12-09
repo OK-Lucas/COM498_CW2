@@ -149,7 +149,6 @@ public class PayloadPursuit {
     // Level 2 - two players, one round
     public boolean playTwoPlayer() {
         deck.shuffle(); //new deck
-        displayRules();
         int target = RuleConfig.getInitialTarget();
 
         System.out.println("Welcome to Payload Pursuit!");
@@ -173,6 +172,15 @@ public class PayloadPursuit {
         int secondScore = playTurn(second, target);
 
         displayRoundWinner(first, firstScore, second, secondScore);
+
+        // record the result - both played, lowest score wins
+        player1.addMatch();
+        player2.addMatch();
+        if (firstScore < secondScore) {
+            first.addWin();
+        } else if (secondScore < firstScore) {
+            second.addWin();
+        }
         return true;
     }
 
@@ -308,7 +316,7 @@ public class PayloadPursuit {
     }
 
     // general rules
-    private void displayRules() {
+    public void displayRules() {
         System.out.println("The rules are as follows:");
         System.out.println("To win get as close to the target as possible.");
         System.out.println("Cards are ranked by values e.g. Q♥ = 10 -- 5♣ = 5");
@@ -347,7 +355,7 @@ public class PayloadPursuit {
     }
 
     // the bot picks how many cards to draw
-    private int getBotGuess(String pName) {
+    int getBotGuess(String pName) {
         int guess;
 
         if (deck.getCardsLeft() == RuleConfig.getDeckSize()) {

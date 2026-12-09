@@ -8,7 +8,7 @@ public class Player {
     private int matchesPlayed;
     private boolean isBot;
 
-    // constructors
+    // constructor
     public Player(String pName) {
         name = pName;
         hand = new Card[RuleConfig.getDeckSize()];
@@ -38,7 +38,7 @@ public class Player {
         isBot = false;
     } // end Player
 
-    // false if the name is blank or too long
+    // false if the name is blank, too long or has a comma (commas split the save file)
     public static boolean userNameVerify(String pName) {
         if (pName.isEmpty() || pName.length() > RuleConfig.getMaxUserName() || pName.contains(",")) {
             return false;

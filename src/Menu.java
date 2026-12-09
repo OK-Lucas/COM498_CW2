@@ -12,8 +12,7 @@ public class Menu {
         input = new Scanner(System.in);
         leaderboard = new Leaderboard();
         game = new PayloadPursuit(input, leaderboard);
-        // bring back saved players
-        leaderboard.loadFromFile();
+        leaderboard.loadFromFile();     // bring back saved players
     } // end Menu
 
     // main menu - loops until the user picks Exit
@@ -22,15 +21,14 @@ public class Menu {
 
         // main menu loop
         int choice = 0;
-        while (choice != 8) {
+        while (choice != 9) {
             displayOptions();
-            choice = getNumber("Choose an option (1-8):", 1, 8);
+            choice = getNumber("Choose an option (1-9):", 1, 9);
 
             // play a match
             if (choice == 1) {
                 playMatchMenu();
-                // save after every game
-                leaderboard.saveToFile();
+                leaderboard.saveToFile();       // save after every game
 
                 // display the leaderboard
             } else if (choice == 2) {
@@ -64,11 +62,15 @@ public class Menu {
                 System.out.println("Enter the player's name to remove:");
                 String strName = input.nextLine().trim();
                 if (leaderboard.removePlayer(strName)) {
+                    leaderboard.saveToFile();
                     System.out.println(strName + " removed");
                 } else {
                     System.out.println("No player called " + strName + " found");
                 }
-                leaderboard.saveToFile();
+
+                // show the rules
+            } else if (choice == 8) {
+                game.displayRules();
             }
         }
         // exit
@@ -87,7 +89,8 @@ public class Menu {
         System.out.println("5. Search Player History");
         System.out.println("6. List Players with > x Match Wins");
         System.out.println("7. Remove Player");
-        System.out.println("8. Exit");
+        System.out.println("8. View Rules");
+        System.out.println("9. Exit");
     }
 
     // ask for a whole number between min and max
