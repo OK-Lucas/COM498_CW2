@@ -1,3 +1,8 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.util.Scanner;
+
 public class Leaderboard {
 
     // IVC
@@ -161,6 +166,52 @@ public class Leaderboard {
         System.out.println("Wins: " + player.getWins());
         System.out.printf("Win rate: %.1f%%%n", player.getWinPercentage());
         return true;
+    }
+
+    // save every player to the text file - one line each: name,wins,matches
+    public boolean saveToFile() {
+        try {
+            PrintWriter writer = new PrintWriter(RuleConfig.getSaveFile());
+            for (int i = 0; i < numPlayers; i++) {
+                writer.println(players[i].getName() + "," + players[i].getWins() + "," + players[i].getMatchesPlayed());
+            }
+            writer.close();
+            return true;
+        } catch (FileNotFoundException e) {
+            System.out.println("Could not save players");
+            return false;
+        }
+    }
+
+    // load players from the text file - false if there's no file
+    public boolean loadFromFile() {
+        File file = new File(RuleConfig.getSaveFile());
+        if (!file.exists()) {
+            return false;
+        }
+
+        try {
+            Scanner fileReader = new Scanner(file);
+            while (fileReader.hasNextLine()) {
+                String line = fileReader.nextLine().trim();
+                String[] parts = line.split(",");
+
+                // skip blank or broken lines
+                if (parts.length == 3 && Player.userNameVerify(parts[0]) && searchPlayer(parts[0]) == null) {
+                    try {
+                        int wins = Integer.parseInt(parts[1]);
+                        int matches = Integer.parseInt(parts[2]);
+                        addPlayer(new Player(parts[0], wins, matches));
+                    } catch (NumberFormatException e) {
+                        // not a number - skip this line
+                    }
+                }
+            }
+            fileReader.close();
+            return true;
+        } catch (FileNotFoundException e) {
+            return false;
+        }
     }
 
     // getter methods

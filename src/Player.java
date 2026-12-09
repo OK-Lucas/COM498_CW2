@@ -8,7 +8,7 @@ public class Player {
     private int matchesPlayed;
     private boolean isBot;
 
-    // constructor
+    // constructors
     public Player(String pName) {
         name = pName;
         hand = new Card[RuleConfig.getDeckSize()];
@@ -28,9 +28,19 @@ public class Player {
         isBot = pIsBot;
     } // end Player
 
+    // constructor for players loaded from the save file
+    public Player(String pName, int pWins, int pMatchesPlayed) {
+        name = pName;
+        hand = new Card[RuleConfig.getDeckSize()];
+        numCards = 0;
+        wins = pWins;
+        matchesPlayed = pMatchesPlayed;
+        isBot = false;
+    } // end Player
+
     // false if the name is blank or too long
     public static boolean userNameVerify(String pName) {
-        if (pName.isEmpty() || pName.length() > RuleConfig.getMaxUserName()) {
+        if (pName.isEmpty() || pName.length() > RuleConfig.getMaxUserName() || pName.contains(",")) {
             return false;
         }
         return true;

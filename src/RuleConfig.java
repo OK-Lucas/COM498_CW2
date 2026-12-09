@@ -15,6 +15,7 @@ public class RuleConfig {
     private static final int botGuessMax = 6;
     private static final int botSecondOffset = 2;
     private static final int numBots = 10;
+    private static final String saveFile = "players.txt";
 
 
     //getter methods
@@ -77,6 +78,12 @@ public class RuleConfig {
     public static int getNumBots() {
         return numBots;
     }
+
+    public static String getSaveFile() {
+        return saveFile;
+    }
+
+
 
     // end getter methods
 

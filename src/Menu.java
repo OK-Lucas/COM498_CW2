@@ -12,6 +12,8 @@ public class Menu {
         input = new Scanner(System.in);
         leaderboard = new Leaderboard();
         game = new PayloadPursuit(input, leaderboard);
+        // bring back saved players
+        leaderboard.loadFromFile();
     } // end Menu
 
     // main menu - loops until the user picks Exit
@@ -27,6 +29,8 @@ public class Menu {
             // play a match
             if (choice == 1) {
                 playMatchMenu();
+                // save after every game
+                leaderboard.saveToFile();
 
                 // display the leaderboard
             } else if (choice == 2) {
@@ -64,9 +68,11 @@ public class Menu {
                 } else {
                     System.out.println("No player called " + strName + " found");
                 }
+                leaderboard.saveToFile();
             }
         }
         // exit
+        leaderboard.saveToFile();
         System.out.println("Exiting the game...");
         return true;
     }
