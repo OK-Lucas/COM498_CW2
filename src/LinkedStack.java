@@ -44,9 +44,10 @@ public class LinkedStack<T> implements StackInterface<T> {
         return numEntries;
     }
 
-    public void clear() {
+    public boolean clear() {
         topNode = null;
         numEntries = 0;
+        return isEmpty();
     }
 
 

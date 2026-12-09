@@ -36,7 +36,8 @@ public class Card {
 
     @Override
     public String toString() {
-        return rank + suit; // The card value e.g. Q♥
+        // The card value e.g. Q♥
+        return rank + suit;
     }
 
 } // end class

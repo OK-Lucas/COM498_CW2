@@ -17,12 +17,14 @@ public class MyNode<T> {
     }
 
     // setter methods
-    public void setData(T cData) {
+    public boolean setData(T cData) {
         data = cData;
+        return true;
     }
 
-    public void setNext(MyNode<T> cNext) {
+    public boolean setNext(MyNode<T> cNext) {
         next = cNext;
+        return true;
     }
 
 } // end class

@@ -43,7 +43,8 @@ public class Deck {
     // deal a card from the top of the deck
     public Card dealCard() {
         if (cardStack.isEmpty()) {
-            return null;                // deck is empty
+            // deck is empty
+            return null;
         }
         return cardStack.pop();
     }

@@ -13,7 +13,8 @@ public class Menu {
         input = new Scanner(System.in);
         leaderboard = new Leaderboard();
         game = new PayloadPursuit(input, leaderboard);
-        leaderboard.loadFromFile();     // bring back saved players
+        // bring back saved players
+        leaderboard.loadFromFile();
     } // end Menu
 
     // main menu - loops until the user picks Exit
@@ -30,7 +31,8 @@ public class Menu {
                 // play a match
                 if (choice == 1) {
                     playMatchMenu();
-                    leaderboard.saveToFile();       // save after every game
+                    // save after every game
+                    leaderboard.saveToFile();
 
                     // display the leaderboard
                 } else if (choice == 2) {
@@ -86,7 +88,7 @@ public class Menu {
     }
 
     // print the menu options
-    private void displayOptions() {
+    private boolean displayOptions() {
         System.out.println("\n--- Main Menu ---");
         System.out.println("1. Play Match");
         System.out.println("2. View Leaderboard");
@@ -97,6 +99,7 @@ public class Menu {
         System.out.println("7. Remove Player");
         System.out.println("8. View Rules");
         System.out.println("9. Exit");
+        return true;
     }
 
     // ask for a whole number between min and max
@@ -123,26 +126,27 @@ public class Menu {
         return number;
     }
 
-    // sub-menu for option 1 - pick a game mode
-    private void playMatchMenu() {
+    // sub-menu for option 1 - pick a game mode - false if the user goes back
+    private boolean playMatchMenu() {
         System.out.println("\n--- Match Options ---");
         System.out.println("1. One player - single round");
         System.out.println("2. One player - vs bot");
         System.out.println("3. Two player - single round");
-        System.out.println("4. Two player - 5 round");
+        System.out.println("4. Two player - " + RuleConfig.getRounds() + " round");
         System.out.println("5. Back");
         int choice = getNumber("Choose a mode (1-5):", 1, 5);
 
         if (choice == 1) {
-            game.playSingleRound();
+            return game.playSingleRound();
         } else if (choice == 2) {
-            game.playVsBot();
+            return game.playVsBot();
         } else if (choice == 3) {
-            game.playTwoPlayer();
+            return game.playTwoPlayer();
         } else if (choice == 4) {
-            game.multiRound();
+            return game.multiRound();
         }
-
+        // 5 - back to the main menu
+        return false;
     }
 
 } // end class

@@ -134,7 +134,8 @@ public class Player {
     public String toString() {
         String result = name + ":";
         for (int i = 0; i < numCards; i++) {
-            result += " " + hand[i];        // uses Card's toString(), e.g. A♦
+            // uses Card's toString(), e.g. A♦
+            result += " " + hand[i];
         }
         result += " = " + getHandTotal();
         return result;

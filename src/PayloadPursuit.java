@@ -8,9 +8,12 @@ public class PayloadPursuit {
     private Scanner input;
     private Random random;
     private int lastGuess;
-    private boolean simulating;     // true while a simulation runs - no pauses or bot messages
-    private static final int pauseTime = 800;     // milliseconds between steps
-    private static final int cardPauseTime = 600;  // milliseconds between each card
+    // true while a simulation runs - no pauses or bot messages
+    private boolean simulating;
+    // milliseconds between steps
+    private static final int pauseTime = 800;
+    // milliseconds between each card
+    private static final int cardPauseTime = 600;
 
     // constructor
     public PayloadPursuit() {
@@ -28,7 +31,7 @@ public class PayloadPursuit {
         leaderboard = pLeaderboard;
     }
 
-    // check if player ecists or makes one
+    // check if player exists or makes one
     private Player loadPlayer(String pName) {
         // does player exist
         Player player = leaderboard.searchPlayer(pName);
@@ -58,7 +61,8 @@ public class PayloadPursuit {
         while (!valid) {
             int maxGuess = deck.getCardsLeft();
             if (deck.getCardsLeft() == RuleConfig.getDeckSize()) {
-                maxGuess = RuleConfig.getMaxHand();      // first
+                // first player - capped at half the deck
+                maxGuess = RuleConfig.getMaxHand();
             }
             System.out.println(pName + ", how many cards do you want to draw? (1-" + maxGuess + ")");
 
@@ -77,7 +81,8 @@ public class PayloadPursuit {
             } // end else
 
 
-            input.nextLine();       // clears line
+            // clears line
+            input.nextLine();
         } // end while
 
         return guess;
@@ -86,27 +91,34 @@ public class PayloadPursuit {
     // calculates score for round
     int calcScore(int pTotal, int pTarget) {
         if (pTotal < pTarget) {
-            return pTarget - pTotal; // undershoot
+            // undershoot
+            return pTarget - pTotal;
         } else if (pTotal > pTarget) {
-            return RuleConfig.getOvershootMultiplier() * (pTotal - pTarget); // overshoot
+            // overshoot
+            return RuleConfig.getOvershootMultiplier() * (pTotal - pTarget);
         } else {
-            return RuleConfig.getPerfectHitBonus(); // perfect hit
+            // perfect hit
+            return RuleConfig.getPerfectHitBonus();
         }
     }
 
     // one player's turn: guess, draw, show hand + score
     private int playTurn(Player player, int target) {
-        player.clearHand();   // empty hand
+        // empty hand
+        player.clearHand();
 
         // get guess and draw cards
         int guess;
         if (player.getIsBot()) {
-            guess = getBotGuess(player.getName());     // bot picks
+            // bot picks
+            guess = getBotGuess(player.getName());
         } else {
-            guess = getGuess(player.getName());        // person types
+            // person types
+            guess = getGuess(player.getName());
         }
 
-        lastGuess = guess;      // remembered for the bot going second
+        // remembered for the bot going second
+        lastGuess = guess;
 
         // deal the cards one at a time
         System.out.print(player.getName() + ":");
@@ -125,14 +137,16 @@ public class PayloadPursuit {
             System.out.println("Ace optimised: " + player.getHandTotal() + " -> " + total);
         }
         System.out.println(player.getName() + " scores " + score);
-        System.out.println();   // gap after each turn
+        // gap after each turn
+        System.out.println();
         pause(pauseTime);
         return score;
     }
 
     // Level 1 - one player, one round
     public boolean playSingleRound() {
-        deck.shuffle();                                 // fresh full deck for the round
+        // fresh full deck for the round
+        deck.shuffle();
         int target = RuleConfig.getInitialTarget();
 
         System.out.println("Welcome to Payload Pursuit!");
@@ -152,7 +166,8 @@ public class PayloadPursuit {
 
     // Level 2 - two players, one round
     public boolean playTwoPlayer() {
-        deck.shuffle(); //new deck
+        // new deck
+        deck.shuffle();
         int target = RuleConfig.getInitialTarget();
 
         System.out.println("Welcome to Payload Pursuit!");
@@ -190,8 +205,10 @@ public class PayloadPursuit {
 
     // one player vs the computer - full match
     public boolean playVsBot() {
-        Player player = loadPlayer(getUserName("Computer"));     // can't be called Computer
-        Player bot = new Player("Computer", true);              // new bot each match, not saved
+        // can't be called Computer
+        Player player = loadPlayer(getUserName("Computer"));
+        // new bot each match, not saved
+        Player bot = new Player("Computer", true);
         return playMatch(player, bot);
     }
 
@@ -220,7 +237,8 @@ public class PayloadPursuit {
 
         // play every round
         for (int round = 1; round <= RuleConfig.getRounds(); round++) {
-            deck.shuffle();  // fresh deck every round
+            // fresh deck every round
+            deck.shuffle();
 
             // round info
             System.out.println("\n-- Round " + round + " -- \nTarget: " + target);
@@ -277,7 +295,7 @@ public class PayloadPursuit {
 
         winner.addWin();
 
-        //display match winner
+        // display match winner
         System.out.println("The match winner is: " + winner.getName() + "!");
         System.out.println("-- Final Scores --\n " + player1.getName() + ": " + player1TotalScore + "\n " + player2.getName() + ": " + player2TotalScore);
 
@@ -320,26 +338,29 @@ public class PayloadPursuit {
     }
 
     // general rules
-    public void displayRules() {
+    public boolean displayRules() {
         System.out.println("The rules are as follows:");
         System.out.println("To win get as close to the target as possible.");
         System.out.println("Cards are ranked by values e.g. Q♥ = 10 -- 5♣ = 5");
         System.out.println("Aces can be 1 or 11, whichever is best for you.");
         System.out.println("If you overshoot the target, your additional points are multiplied by " + RuleConfig.getOvershootMultiplier() + ".");
         System.out.println("If you hit the target exactly, you get a bonus of " + RuleConfig.getPerfectHitBonus() + " points.");
-        System.out.println("For example if the target is 50.... \n value of 60 = 20 points \n value of 40 = 10 points \n value of 50 = -4 points");
+        System.out.println("For example if the target is 50.... \n value of 60 = " + (RuleConfig.getOvershootMultiplier() * 10) + " points \n value of 40 = 10 points \n value of 50 = " + RuleConfig.getPerfectHitBonus() + " points");
         System.out.println("--Lowest score wins!--");
+        return true;
     }
 
-    // lowest score wins the round
-    private void displayRoundWinner(Player pFirst, int pFirstScore, Player pSecond, int pSecondScore) {
+    // lowest score wins the round - false if it's a draw
+    private boolean displayRoundWinner(Player pFirst, int pFirstScore, Player pSecond, int pSecondScore) {
         if (pFirstScore < pSecondScore) {
             System.out.println(pFirst.getName() + " wins the round!");
         } else if (pSecondScore < pFirstScore) {
             System.out.println(pSecond.getName() + " wins the round!");
         } else {
             System.out.println("It's a draw!");
+            return false;
         }
+        return true;
     }
 
     // moves target based on player scores
@@ -382,15 +403,18 @@ public class PayloadPursuit {
         return guess;
     }
 
-    // waits a moment so the output is easier to follow
-    private void pause(int pTime) {
+    // waits a moment so the output is easier to follow - false if it didn't wait
+    private boolean pause(int pTime) {
         if (simulating) {
-            return;     // no waiting during a simulation
+            // no waiting during a simulation
+            return false;
         }
         try {
             Thread.sleep(pTime);
+            return true;
         } catch (InterruptedException e) {
-            // ignore - just carry on without waiting
+            // interrupted - just carry on without waiting
+            return false;
         }
     }
 
@@ -410,7 +434,8 @@ public class PayloadPursuit {
             int index1 = random.nextInt(bots.length);
             int index2 = random.nextInt(bots.length);
             while (index2 == index1) {
-                index2 = random.nextInt(bots.length);    // must be a different bot
+                // must be a different bot
+                index2 = random.nextInt(bots.length);
             }
             if (!simulateMatch(match, bots[index1], bots[index2])) {
                 draws++;
@@ -502,7 +527,7 @@ public class PayloadPursuit {
     }
 
     // one row of the simulation table
-    private void displaySimRow(int pRound, Player pBot, int pScore, int pOtherScore, int pTarget) {
+    private boolean displaySimRow(int pRound, Player pBot, int pScore, int pOtherScore, int pTarget) {
         String strAce = "No";
         if (getAceValue(pBot, pTarget) != pBot.getHandTotal()) {
             strAce = "Yes";
@@ -514,6 +539,7 @@ public class PayloadPursuit {
             strResult = "Lost";
         }
         System.out.printf("%-7d%-14s%-7d%-7d%-6s%s%n", pRound, pBot.getName(), pBot.getNumCards(), pScore, strAce, strResult);
+        return true;
     }
 
 } // end class

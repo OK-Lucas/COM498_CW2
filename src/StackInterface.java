@@ -16,6 +16,6 @@ public interface StackInterface<T> {
     public int size();
 
     // Removes all entries from this stack.
-    public void clear();
+    public boolean clear();
 
 } // end interface

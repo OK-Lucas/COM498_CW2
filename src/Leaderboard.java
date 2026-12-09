@@ -59,7 +59,7 @@ public class Leaderboard {
 
     // remove a player by name - false if not found
     public boolean removePlayer(String pName) {
-        //search for a player
+        // search for a player
         int index = findIndex(pName);
         if (index == -1) {
             // player not found
@@ -89,27 +89,29 @@ public class Leaderboard {
                 players[index + 1] = players[index];
                 index--;
             }
-            players[index + 1] = curPlayer;   // drop into the gap
+            // drop into the gap
+            players[index + 1] = curPlayer;
         }
 
         return true;
     }
 
-    // print every player with their wins, most first
-    public void displayLeaderboard() {
-        displayLeaderboard("Leaderboard");
+    // print every player with their wins, most first - false if there's no one to show
+    public boolean displayLeaderboard() {
+        return displayLeaderboard("Leaderboard");
     }
 
     // same as above with a custom title (used by the simulation results)
-    public void displayLeaderboard(String pTitle) {
+    public boolean displayLeaderboard(String pTitle) {
 
         // no players to display
         if (numPlayers == 0) {
             System.out.println("No Saved Players");
-            return;
+            return false;
         }
 
-        rankPlayers(); // sort players by wins
+        // sort players by wins
+        rankPlayers();
 
         // display leaderboard
         System.out.println("\n--- " + pTitle + " ---");
@@ -117,10 +119,11 @@ public class Leaderboard {
         for (int i = 0; i < numPlayers; i++) {
             System.out.printf("%-6d%-14s%d%n", i + 1, players[i].getName(), players[i].getWins());
         }
+        return true;
     }
 
-    // print players with more than x wins
-    public void displayPlayersAbove(int pWins) {
+    // print players with more than x wins - false if nobody qualifies
+    public boolean displayPlayersAbove(int pWins) {
 
         rankPlayers();
         boolean anyFound = false;
@@ -138,6 +141,7 @@ public class Leaderboard {
         if (!anyFound) {
             System.out.println("No players have more than " + pWins + " wins");
         }
+        return anyFound;
     }
 
     // head-to-head stats for two players - false if either isn't found
@@ -218,7 +222,8 @@ public class Leaderboard {
                         if (Player.userNameVerify(strName) && searchPlayer(strName) == null
                                 && wins >= 0 && matches >= 0 && wins <= matches) {
                             if (!addPlayer(new Player(strName, wins, matches))) {
-                                skipped++;      // leaderboard is full
+                                // leaderboard is full
+                                skipped++;
                             }
                         }
                     } catch (NumberFormatException e) {
