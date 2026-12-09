@@ -1,1 +1,7 @@
-sam,1,2
+sam,17,40
+lucas,15,20
+simon,12,15
+kaden,10,12
+taylor,6,8
+aodhan,2,9
+chrissy,0,3
