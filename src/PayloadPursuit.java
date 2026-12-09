@@ -36,8 +36,12 @@ public class PayloadPursuit {
         // make player if not found
         if (player == null) {
             player = new Player(pName);
-            leaderboard.addPlayer(player);
-            System.out.println("Welcome, " + pName + "!");
+            if (leaderboard.addPlayer(player)) {
+                System.out.println("Welcome, " + pName + "!");
+            } else {
+                // leaderboard full - still play, but the result isn't kept
+                System.out.println("Welcome, " + pName + "! The leaderboard is full, so this game won't be saved.");
+            }
         } else {
             // player found
             System.out.println("Welcome back, " + player.getName() + "! \nWins so far: " + player.getWins());
@@ -321,8 +325,8 @@ public class PayloadPursuit {
         System.out.println("To win get as close to the target as possible.");
         System.out.println("Cards are ranked by values e.g. Q♥ = 10 -- 5♣ = 5");
         System.out.println("Aces can be 1 or 11, whichever is best for you.");
-        System.out.println("If you overshoot the target, your additional points are multiplied by 2.");
-        System.out.println("If you hit the target exactly, you get a bonus of -4 points.");
+        System.out.println("If you overshoot the target, your additional points are multiplied by " + RuleConfig.getOvershootMultiplier() + ".");
+        System.out.println("If you hit the target exactly, you get a bonus of " + RuleConfig.getPerfectHitBonus() + " points.");
         System.out.println("For example if the target is 50.... \n value of 60 = 20 points \n value of 40 = 10 points \n value of 50 = -4 points");
         System.out.println("--Lowest score wins!--");
     }
@@ -420,8 +424,7 @@ public class PayloadPursuit {
                 simResults.addPlayer(bots[i]);
             }
         }
-        System.out.println("\n=== Simulation Results (" + pMatches + " matches) ===");
-        simResults.displayLeaderboard();
+        simResults.displayLeaderboard("Simulation Results (" + pMatches + " matches)");
         System.out.println("Draws: " + draws);
 
         simulating = false;

@@ -38,9 +38,13 @@ public class Player {
         isBot = false;
     } // end Player
 
-    // false if the name is blank, too long or has a comma (commas split the save file)
+    // false if the name is blank, too long, has a comma (commas split the save file)
+    // or is a name the bots use (Computer, BotPlayer...)
     public static boolean userNameVerify(String pName) {
         if (pName.isEmpty() || pName.length() > RuleConfig.getMaxUserName() || pName.contains(",")) {
+            return false;
+        }
+        if (pName.equalsIgnoreCase("Computer") || pName.toLowerCase().startsWith("botplayer")) {
             return false;
         }
         return true;

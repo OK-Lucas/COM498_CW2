@@ -492,4 +492,33 @@ public class PayloadPursuitTests {
         });
     }
 
+    // --- Newer checks (reserved names, compare, titles) ---
+
+    // E - names the bots use are reserved, but similar names are fine
+    @Test
+    void nameReserved() {
+        assertFalse(Player.userNameVerify("Computer"));
+        assertFalse(Player.userNameVerify("computer"));
+        assertFalse(Player.userNameVerify("BotPlayer1"));
+        assertFalse(Player.userNameVerify("botplayer99"));
+        assertTrue(Player.userNameVerify("Bot"));
+        assertTrue(Player.userNameVerify("Comp"));
+    }
+
+    // S - comparing a player with themselves is rejected
+    @Test
+    void compareSamePlayer() {
+        Leaderboard leaderboard = makeLeaderboard(1, 2);
+        captureOutput(() -> assertFalse(leaderboard.comparePlayers("A", "a")));
+    }
+
+    // I - a custom title is used instead of "Leaderboard"
+    @Test
+    void leaderboardCustomTitle() {
+        Leaderboard leaderboard = makeLeaderboard(1);
+        String output = captureOutput(() -> leaderboard.displayLeaderboard("Simulation Results"));
+        assertTrue(output.contains("--- Simulation Results ---"));
+        assertFalse(output.contains("--- Leaderboard ---"));
+    }
+
 } // end class

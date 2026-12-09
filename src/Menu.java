@@ -1,3 +1,4 @@
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class Menu {
@@ -19,59 +20,64 @@ public class Menu {
     public boolean runMenu() {
         System.out.println("--- Payload Pursuit! ---");
 
-        // main menu loop
+        // main menu loop - if the input ever closes, save and exit instead of crashing
         int choice = 0;
-        while (choice != 9) {
-            displayOptions();
-            choice = getNumber("Choose an option (1-9):", 1, 9);
+        try {
+            while (choice != 9) {
+                displayOptions();
+                choice = getNumber("Choose an option (1-9):", 1, 9);
 
-            // play a match
-            if (choice == 1) {
-                playMatchMenu();
-                leaderboard.saveToFile();       // save after every game
+                // play a match
+                if (choice == 1) {
+                    playMatchMenu();
+                    leaderboard.saveToFile();       // save after every game
 
-                // display the leaderboard
-            } else if (choice == 2) {
-                leaderboard.displayLeaderboard();
+                    // display the leaderboard
+                } else if (choice == 2) {
+                    leaderboard.displayLeaderboard();
 
-                // run a simulation
-            } else if (choice == 3) {
-                int matches = getNumber("How many matches to simulate? (1-100)", 1, 100);
-                game.runSimulation(matches);
+                    // run a simulation
+                } else if (choice == 3) {
+                    int matches = getNumber("How many matches to simulate? (1-100)", 1, 100);
+                    game.runSimulation(matches);
 
-                // compare two players
-            } else if (choice == 4) {
-                System.out.println("Enter the first player's name:");
-                String strName1 = input.nextLine().trim();
-                System.out.println("Enter the second player's name:");
-                String strName2 = input.nextLine().trim();
-                leaderboard.comparePlayers(strName1, strName2);
+                    // compare two players
+                } else if (choice == 4) {
+                    System.out.println("Enter the first player's name:");
+                    String strName1 = input.nextLine().trim();
+                    System.out.println("Enter the second player's name:");
+                    String strName2 = input.nextLine().trim();
+                    leaderboard.comparePlayers(strName1, strName2);
 
-                // search for a player
-            } else if (choice == 5) {
-                System.out.println("Enter the player's name:");
-                leaderboard.displayPlayer(input.nextLine().trim());
+                    // search for a player
+                } else if (choice == 5) {
+                    System.out.println("Enter the player's name:");
+                    leaderboard.displayPlayer(input.nextLine().trim());
 
-                // display players with more than x wins
-            } else if (choice == 6) {
-                int wins = getNumber("Show players with more than how many wins?", 0, 1000);
-                leaderboard.displayPlayersAbove(wins);
+                    // display players with more than x wins
+                } else if (choice == 6) {
+                    int wins = getNumber("Show players with more than how many wins?", 0, 1000);
+                    leaderboard.displayPlayersAbove(wins);
 
-                // remove a player
-            } else if (choice == 7) {
-                System.out.println("Enter the player's name to remove:");
-                String strName = input.nextLine().trim();
-                if (leaderboard.removePlayer(strName)) {
-                    leaderboard.saveToFile();
-                    System.out.println(strName + " removed");
-                } else {
-                    System.out.println("No player called " + strName + " found");
+                    // remove a player
+                } else if (choice == 7) {
+                    System.out.println("Enter the player's name to remove:");
+                    String strName = input.nextLine().trim();
+                    Player player = leaderboard.searchPlayer(strName);
+                    if (player != null && leaderboard.removePlayer(strName)) {
+                        leaderboard.saveToFile();
+                        System.out.println(player.getName() + " removed");
+                    } else {
+                        System.out.println("No player called " + strName + " found");
+                    }
+
+                    // show the rules
+                } else if (choice == 8) {
+                    game.displayRules();
                 }
-
-                // show the rules
-            } else if (choice == 8) {
-                game.displayRules();
             }
+        } catch (NoSuchElementException e) {
+            System.out.println("\nInput closed.");
         }
         // exit
         leaderboard.saveToFile();

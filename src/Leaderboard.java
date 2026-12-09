@@ -97,17 +97,22 @@ public class Leaderboard {
 
     // print every player with their wins, most first
     public void displayLeaderboard() {
+        displayLeaderboard("Leaderboard");
+    }
+
+    // same as above with a custom title (used by the simulation results)
+    public void displayLeaderboard(String pTitle) {
 
         // no players to display
         if (numPlayers == 0) {
-            System.out.println("No Saved PLayers");
+            System.out.println("No Saved Players");
             return;
         }
 
         rankPlayers(); // sort players by wins
 
         // display leaderboard
-        System.out.println("\n--- Leaderboard ---");
+        System.out.println("\n--- " + pTitle + " ---");
         System.out.printf("%-6s%-14s%s%n", "Rank", "Name", "Wins");
         for (int i = 0; i < numPlayers; i++) {
             System.out.printf("%-6d%-14s%d%n", i + 1, players[i].getName(), players[i].getWins());
@@ -143,6 +148,11 @@ public class Leaderboard {
         // both must exist
         if (player1 == null || player2 == null) {
             System.out.println("One or more players not found");
+            return false;
+        }
+        // must be two different players
+        if (player1 == player2) {
+            System.out.println("Please choose two different players");
             return false;
         }
         // display players
@@ -192,22 +202,35 @@ public class Leaderboard {
 
         try {
             Scanner fileReader = new Scanner(file);
+            int skipped = 0;
             while (fileReader.hasNextLine()) {
                 String line = fileReader.nextLine().trim();
                 String[] parts = line.split(",");
 
                 // skip blank or broken lines
-                if (parts.length == 3 && Player.userNameVerify(parts[0]) && searchPlayer(parts[0]) == null) {
+                if (parts.length == 3) {
+                    String strName = parts[0].trim();
                     try {
-                        int wins = Integer.parseInt(parts[1]);
-                        int matches = Integer.parseInt(parts[2]);
-                        addPlayer(new Player(parts[0], wins, matches));
+                        int wins = Integer.parseInt(parts[1].trim());
+                        int matches = Integer.parseInt(parts[2].trim());
+
+                        // valid name, not a duplicate, and stats that make sense
+                        if (Player.userNameVerify(strName) && searchPlayer(strName) == null
+                                && wins >= 0 && matches >= 0 && wins <= matches) {
+                            if (!addPlayer(new Player(strName, wins, matches))) {
+                                skipped++;      // leaderboard is full
+                            }
+                        }
                     } catch (NumberFormatException e) {
                         // not a number - skip this line
                     }
                 }
             }
             fileReader.close();
+
+            if (skipped > 0) {
+                System.out.println("Leaderboard full - " + skipped + " saved players could not be loaded");
+            }
             return true;
         } catch (FileNotFoundException e) {
             return false;
