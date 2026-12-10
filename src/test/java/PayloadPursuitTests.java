@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 
-// Tests for Payload Pursuit - scoring, Aces, target shift, leaderboard, players, cards, deck, stack, config, bot
 
 public class PayloadPursuitTests {
     // All test must pass ZOMBIES

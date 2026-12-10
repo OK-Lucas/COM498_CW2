@@ -1,5 +1,5 @@
 sam,17,40
-lucas,15,20
+lucas,17,22
 simon,12,15
 kaden,10,12
 taylor,6,8
